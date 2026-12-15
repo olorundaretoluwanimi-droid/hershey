@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:RC;src:url(fonts/RobotoCondensed.ttf) format('truetype');font-weight:100 900}
+html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1280" height="720"></canvas><script>
+// Mill Town S2 E1 (Hershey) thumbnails A/B/C — v2 style (as Bethlehem) with the new SEASON 2 tag: big words with a soft dark halo
+// (no outline), left words start at x 30 measured from the ink (or right words end at x 1240), full-width caption box at y 585 with a
+// red bar, the Mill Town badge with its plate at x 1071–1240 and bottom 88, and under it a red SEASON 2 · EP 1 box of the plate's width.
+// Font: Roboto Condensed 800 (TeX Gyre Heros Condensed is not installed here; the closest condensed grotesque on hand).
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'A', x = document.getElementById('c').getContext('2d');
+const WHITE = 'rgb(246,243,236)', RED = 'rgb(214,60,52)', CAP = 155;   // target capital height in px (150–170)
+const L = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+window.BOX = []; window.INFO = {};
+function crop(im, sx, sy, sw, f, X = 0, Y = 0, W = 1280, H = 720) { const sh = sw * H / W; x.filter = f || 'none'; x.drawImage(im, sx, sy, sw, sh, X, Y, W, H); x.filter = 'none'; }
+function darkLeft() { const g = x.createLinearGradient(0, 0, 1280 * .4, 0); g.addColorStop(0, 'rgba(0,0,0,.2)'); g.addColorStop(.75, 'rgba(0,0,0,.2)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 1280 * .4, 720); }
+function darkRight() { const g = x.createLinearGradient(1280, 0, 1280 * .6, 0); g.addColorStop(0, 'rgba(0,0,0,.2)'); g.addColorStop(.75, 'rgba(0,0,0,.2)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(1280 * .6, 0, 1280 * .4, 720); }
+function fit(lines, maxW) {   // font size that gives CAP px capitals, shrunk only if the widest line won't fit in maxW
+  x.save(); x.font = '800 200px RC'; const m = x.measureText('H'), capPer = m.actualBoundingBoxAscent / 200;
+  let fs = CAP / capPer; x.font = `800 ${fs}px RC`; const wmax = Math.max(...lines.map(s => { const q = x.measureText(s); return q.actualBoundingBoxLeft + q.actualBoundingBoxRight; }));
+  if (wmax > maxW) fs *= maxW / wmax; x.restore(); INFO.cap = Math.round(fs * capPer); INFO.fs = Math.round(fs); return fs;
+}
+function word(s, Y, col, fs, al = 'left') {
+  x.save(); x.font = `800 ${fs}px RC`; x.textBaseline = 'alphabetic'; const m = x.measureText(s);
+  const inkL = -m.actualBoundingBoxLeft, inkR = m.actualBoundingBoxRight;            // ink extents relative to the pen position
+  const X = al === 'left' ? 30 - inkL : 1240 - inkR;                                  // align the INK, not the text box
+  for (const [b, a] of [[60, .9], [30, .8], [12, .6]]) { x.shadowColor = `rgba(0,0,0,${a})`; x.shadowBlur = b; x.fillStyle = col; x.fillText(s, X, Y); }
+  x.shadowBlur = 0; x.fillStyle = col; x.fillText(s, X, Y);
+  BOX.push({ s, x0: X + inkL, x1: X + inkR, y0: Y - m.actualBoundingBoxAscent, y1: Y + m.actualBoundingBoxDescent }); x.restore();
+}
+function caption(t) { x.save(); x.fillStyle = 'rgb(22,21,20)'; x.fillRect(0, 585, 1280, 72); x.fillStyle = RED; x.fillRect(0, 585, 12, 72);
+  x.font = '700 34px RC'; x.letterSpacing = '2px'; x.fillStyle = WHITE; x.textBaseline = 'middle'; const m = x.measureText(t), X = 30 - (-m.actualBoundingBoxLeft) + 10;
+  x.fillText(t, 40, 585 + 37); BOX.push({ s: t, x0: 40, x1: 40 + m.width, y0: 600, y1: 642 }); x.restore(); }
+function badge(bd) {   // plate (opaque area x 17–244, y 17–86 of the PNG) scaled to x 1071–1240, bottom at y 88
+  const s = 170 / 228, dx = 1071 - 17 * s, dy = 88 - 87 * s; x.drawImage(bd, dx, dy, bd.width * s, bd.height * s);
+  x.save(); x.fillStyle = RED; x.fillRect(1071, 98, 169, 36); x.font = '700 22px RC'; x.letterSpacing = '1px'; x.fillStyle = WHITE; x.textBaseline = 'middle'; x.textAlign = 'center';
+  x.fillText('SEASON 2 · EP 1', 1071 + 169 / 2 + 1, 98 + 19); x.restore();
+  BOX.push({ s: 'badge', x0: 1071, x1: 1240, y0: 17 * s + dy, y1: 134 });
+}
+(async () => {
+  await Promise.all([document.fonts.load('800 40px RC'), document.fonts.load('700 40px RC')]);
+  const bd = await L('img/badge.png');
+  if (V === 'A') {   // a faded postcard of the town (c. 1910) behind; Milton Hershey (1905, b/w) on the right third
+    crop(await L('img/c_hspc.jpg'), 60, 0, 1426, 'grayscale(1) sepia(.55) brightness(.78) contrast(.85)'); x.fillStyle = 'rgba(30,24,18,.35)'; x.fillRect(0, 0, 1280, 720);
+    const pm = await L('img/c_mh1905.jpg'), py = 118, ph = 720 - py, pw = ph * pm.width / pm.height, px = 1280 - pw + 10;   // starts below the badge and tag, so nothing sits on his head
+    x.save(); x.filter = 'grayscale(1) contrast(1.08) brightness(1.05)'; x.drawImage(pm, 0, 0, pm.width, pm.height, px, py, pw, ph); x.filter = 'none';
+    const g = x.createLinearGradient(px, 0, px + 120, 0); g.addColorStop(0, 'rgba(40,32,24,1)'); g.addColorStop(1, 'rgba(40,32,24,0)'); x.fillStyle = g; x.fillRect(px, py, 120, ph); const gt = x.createLinearGradient(0, py, 0, py + 40); gt.addColorStop(0, 'rgba(40,32,24,1)'); gt.addColorStop(1, 'rgba(40,32,24,0)'); x.fillStyle = gt; x.fillRect(px, py, pw, 40); x.restore();
+    darkLeft(); INFO.face = [px + pw * .3, px + pw * .75];
+    const fs = fit(['PERFECT TOWN.', 'THEN 1937.'], px + 60 - 30); word('PERFECT TOWN.', 250, WHITE, fs); word('THEN 1937.', 455, RED, fs);
+    caption('MILTON HERSHEY · HERSHEY, PENNSYLVANIA'); }
+  if (V === 'B') {   // a Kiss-shaped streetlight on Chocolate Avenue, colour, on the right
+    crop(await L('img/c_kiss2.jpg'), 0, 140, 1350, 'brightness(1.05) contrast(1.12) saturate(1.25)'); darkLeft();
+    const fs = fit(['SWEETEST TOWN.', 'BITTER STRIKE.'], 1050); word('SWEETEST TOWN.', 250, WHITE, fs); word('BITTER STRIKE.', 455, RED, fs);
+    caption('HERSHEY, PENNSYLVANIA · 1937'); }
+  if (V === 'C') {   // the HERSHEY COCOA smokestacks, colour; they stand left of centre, so the words go right
+    crop(await L('img/c_towers.jpg'), 0, 260, 1920, 'brightness(1.06) contrast(1.1) saturate(1.15)'); darkRight();
+    const fs = fit(['$12.5 BILLION.', 'THEY SAID NO.'], 1240 - 520); word('$12.5 BILLION.', 300, RED, fs, 'right'); word('THEY SAID NO.', 500, WHITE, fs, 'right');
+    caption('WHAT HAPPENED TO HERSHEY · 2002'); }
+  badge(bd);
+  window.READY = true;
+})();
+</script></body></html>

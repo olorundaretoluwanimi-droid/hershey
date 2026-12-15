@@ -671,7 +671,7 @@ function sJourney(t, s) {
     if (prev && k > 0) { const Q = arcPath(prev, [px, py], st.bend ?? -.15); x.save(); x.strokeStyle = 'rgba(233,223,198,.75)'; x.lineWidth = 3; x.setLineDash([10, 9]); x.beginPath();
       for (let u = 0; u <= k + 1e-6; u += .02) { const [a, b] = Q(Math.min(u, k)); u ? x.lineTo(a, b) : x.moveTo(a, b); } x.stroke(); x.restore(); }
     if (!prev || k >= 1) { const ka = prev ? seg(t, a0 + 1.1, a0 + 1.5) : seg(t, a0, a0 + .4); dot(px, py, ka, st.ok ? C.red : '#F1E7D3', st.ok ? 11 : 8, ka);
-      txt(p[2], px + (st.lx ?? 18), py + (st.ly ?? -16), { s: 26, f: 'Mono', w: 600, ls: 2, c: C.cream, al: st.al || 'left', a: ka, sh: 'rgba(0,0,0,.95)', id: 'jl' + i });
+      if (!st.nolabel) txt(p[2], px + (st.lx ?? 18), py + (st.ly ?? -16), { s: 26, f: 'Mono', w: 600, ls: 2, c: C.cream, al: st.al || 'left', a: ka, sh: 'rgba(0,0,0,.95)', id: 'jl' + i });
       if (st.year) txt(st.year, px + (st.lx ?? 18), py + (st.ly ?? -16) + 34, { s: 24, f: 'Mono', w: 600, c: C.red, al: st.al || 'left', a: ka, sh: 'rgba(0,0,0,.95)', id: 'jy' + i });
       if (st.fail) xMark(px, py, seg(t, TT(st.fail), TT(st.fail) + .18)); }
     prev = [px, py]; });
