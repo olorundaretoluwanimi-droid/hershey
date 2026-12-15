@@ -185,7 +185,7 @@ out = mus * 14.0 + fx * .7 + voc
 vm = np.zeros(N, bool)
 for a, b in spans_v: vm[int(a * SR):int(b * SR)] = True
 def rms(a): return np.sqrt(np.mean(a ** 2)) + 1e-12
-tl = T_[:max(0, min(len(T_), N - ti0))]; tgt = rms(voc[vm]) * 10 ** (-3.5 / 20)
+tl = T_[:max(0, min(len(T_), N - ti0))]; tgt = rms(voc[vm]) * 10 ** (-1.5 / 20)
 on = tl[np.abs(tl).mean(1) > 1e-3]; out[ti0:ti0 + len(tl)] += tl * (tgt / rms(on))
 first = int((VO['h01']['t'] - .06) * SR); out[:first] = 0
 tail = int(3.0 * SR); out[-tail:] *= np.linspace(1, 0, tail)[:, None]
