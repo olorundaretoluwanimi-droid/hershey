@@ -45,4 +45,4 @@ Checked 15 Dec 2026. Where the plan and the sources differ, the film follows the
 | Trust over $20 billion; about 2,200 students | Form 990 (plan, $23.4 bn); HersheyPA.com |
 | Kiss streetlights 1963, "Hinkle's Twinkles", after president Samuel Hinkle | Hershey Community Archives |
 
-Drawings marked ILLUSTRATIVE on screen: Chocolate Avenue at dusk, the journey map, the dairy farms, the share certificates (one certificate = 100 shares), the factory roofs, the handkerchief, the 7 April dots (one dot ≈ 12 people), the trustees' vote order.
+Drawings marked ILLUSTRATIVE on screen: the journey map, the dairy farms, the share certificates (one certificate = 100 shares), the factory roofs, the handkerchief, the 7 April dots (one dot ≈ 12 people), the trustees' vote order.

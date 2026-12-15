@@ -13,20 +13,20 @@ Season 2, Episode 1 of Mill Town: The Towns That Fought Back.
 
 Chapters:
 0:00 Chocolate Avenue, 1937
-1:19 Mill Town, Season 2
-1:30 1876 · Three failures
-3:36 1893 · The machines in Chicago
-5:10 1903 · A cornfield in Derry Church
-6:57 1909 · The perfect town
-9:43 1918 · He gave it all away
-10:46 1930 · No breadlines
-13:05 1937 · The red handkerchief
-15:52 1937 · The milk
-18:58 1939 · The vote
-20:32 2002 · Not for sale
-23:44 2012 · The old factory goes quiet
-24:40 Today · The trust
-26:01 Next time
+1:18 Mill Town, Season 2
+1:29 1876 · Three failures
+3:34 1893 · The machines in Chicago
+5:07 1903 · A cornfield in Derry Church
+6:54 1909 · The perfect town
+9:39 1918 · He gave it all away
+10:41 1930 · No breadlines
+13:00 1937 · The red handkerchief
+15:45 1937 · The milk
+18:50 1939 · The vote
+20:23 2002 · Not for sale
+23:34 2012 · The old factory goes quiet
+24:29 Today · The trust
+25:49 Next time
 
 Next Sunday: South Bend, Indiana, and Studebaker. Wednesday: the chocolate bar the Army asked Hershey to make taste bad on purpose.
 
@@ -79,6 +79,7 @@ Photos (Wikimedia Commons; public domain unless a licence is given):
 - Harpers 8 11 1877 Blockade of Engines at Martinsburg W VA: unknown (Public domain), https://commons.wikimedia.org/wiki/File:Harpers_8_11_1877_Blockade_of_Engines_at_Martinsburg_W_VA.jpg
 - Flint Sit-Down Strike window: Sheldon Dick, Farm Security Administration, 1937 (Library of Congress) (Public domain), https://commons.wikimedia.org/wiki/File:Flint_Sit-Down_Strike_window.jpg
 - Sitdown strikers in the Fisher body plant factory number three. Flint%2C Michigan: Sheldon Dick, Farm Security Administration, 1937 (Library of Congress) (Public domain), https://commons.wikimedia.org/wiki/File:Sitdown_strikers_in_the_Fisher_body_plant_factory_number_three._Flint%2C_Michigan.jpg
+- Hersheypark pools stadium museum and arena: Hershey Department Store, Hershey, PA. (Public domain), https://commons.wikimedia.org/wiki/File:Hersheypark_pools_stadium_museum_and_arena.JPG
 
 Music: original score. Narration: AI voice.
 ```
@@ -90,6 +91,6 @@ hershey, milton hershey, hershey pennsylvania, hershey strike 1937, hershey hist
 Season 2 starts here: The Towns That Fought Back. Did you grow up near Hershey, or work in a chocolate or food factory? Tell us below. We're collecting your family's factory stories for a special episode on 24 February.
 
 ## Cards and end screen
-- Card at the 1937 chapter (13:05): Flint (Episode 3), "The sit-down they copied"
-- Card at the 1893 chapter (3:36): Bethlehem (Episode 10)
-- End screen: the last 20 s (from 26:47): the Season 2 playlist until 7 Feb, then Studebaker; Subscribe
+- Card at the 1937 chapter (13:00): Flint (Episode 3), "The sit-down they copied"
+- Card at the 1893 chapter (3:34): Bethlehem (Episode 10)
+- End screen: the last 20 s (from 26:35): the Season 2 playlist until 7 Feb, then Studebaker; Subscribe
