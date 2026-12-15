@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mill Town Season 2 title card</title>
+<style>
+html,body{margin:0;background:#161514;overflow:hidden}canvas{display:block}
+@font-face{font-family:LoraI;src:url(fonts/Lora-Italic.ttf) format('truetype');font-style:italic;font-weight:400 700}
+@font-face{font-family:Mono;src:url(fonts/mono600.woff2) format('woff2');font-weight:600}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Mill Town · Season 2 title card, 10 s, straight after each Season 2 episode's cold open. Same every week except two values:
+//   ?year=1937&ep=1        (the episode's stamped year, and its number in the season)
+// 0–0.8 s Ink + grain · 0.8 the year stamps in, red, centre (thud) · 2.2 the year fades, 2.8 the stacked logo fades in (whistle)
+// 4.8 "SEASON 2 · EPISODE n" (Plex Mono, Paper) with a red rule · 5.9 "The Towns That Fought Back" (Lora Italic, Paper)
+// 8.8–10 everything fades to black. Colours: Ink #161514, Paper #F2EDE3, Signal red #D63C34 and the logo's own red. render(t) is deterministic.
+const W = 1920, H = 1080, cv = document.getElementById('c'), x = cv.getContext('2d');
+const INK = '#161514', PAPER = '#F2EDE3', RED = '#D63C34';
+const Q = new URLSearchParams(location.search), YEAR = Q.get('year') || '1937', EP = Q.get('ep') || '1';
+const clamp = v => Math.max(0, Math.min(1, v)), seg = (t, a, b) => clamp((t - a) / (b - a)), ease = k => k * k * (3 - 2 * k), eo = k => 1 - Math.pow(1 - k, 3);
+let LOGO = null, STAMP = null; const GRAIN = [];
+function rnd(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function makeGrain() { for (let k = 0; k < 6; k++) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256), R = rnd(100 + k);
+  for (let i = 0; i < d.data.length; i += 4) { const n = 128 + (R() + R() + R() + R() - 2) * 70; d.data[i] = d.data[i + 1] = d.data[i + 2] = n; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); GRAIN.push(g.createPattern(c, 'repeat')); } }
+function makeStamp() {   // the year as a worn red rubber stamp, boxed
+  const fs = 230, c = document.createElement('canvas'), g = c.getContext('2d'); g.font = `600 ${fs}px Mono`; const w = g.measureText(YEAR).width;
+  c.width = Math.ceil(w + 140); c.height = Math.ceil(fs * 1.45); g.font = `600 ${fs}px Mono`; g.fillStyle = RED; g.textBaseline = 'middle'; g.textAlign = 'center';
+  g.fillText(YEAR, c.width / 2, c.height / 2 + fs * .04); g.strokeStyle = RED; g.lineWidth = 12; g.strokeRect(14, 12, c.width - 28, c.height - 24);
+  g.globalCompositeOperation = 'destination-out'; const R = rnd(7); for (let i = 0; i < 2600; i++) { g.globalAlpha = R() * .8; g.beginPath(); g.arc(R() * c.width, R() * c.height, R() * 2.6, 0, 7); g.fill(); }
+  return c;
+}
+function render(t) {
+  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = INK; x.fillRect(0, 0, W, H);
+  const out = 1 - ease(seg(t, 8.8, 10)), z = 1 + .035 * seg(t, 0, 10);
+  x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
+  // the year: stamps in at 0.8 s (from 1.5×, 0.14 s, a small shake), then rises and dims behind the logo
+  const ks = seg(t, .8, .94);
+  if (ks > 0) { const up = ease(seg(t, 2.2, 3.0)), sc = (1.5 - .5 * eo(ks)) * (1 - .12 * up), sh = t > .94 && t < 1.25 ? (1 - (t - .94) / .31) * 6 : 0;
+    x.save(); x.globalAlpha = ks * (1 - up) * out; x.translate(W / 2 + sh * Math.sin(t * 90), 540 - 60 * up + sh * Math.cos(t * 77)); x.rotate(-3 * Math.PI / 180); x.scale(sc, sc);
+    x.drawImage(STAMP, -STAMP.width / 2, -STAMP.height / 2); x.restore(); }
+  // the stacked logo
+  const LH = 400, lw = LH * LOGO.width / LOGO.height, ly = 150, kl = ease(seg(t, 2.8, 3.6)) * out;
+  if (kl > 0) { x.globalAlpha = kl; x.imageSmoothingQuality = 'high'; x.drawImage(LOGO, (W - lw) / 2, ly + (1 - kl) * 14, lw, LH); }
+  // SEASON 2 · EPISODE n, a red rule, the season's name
+  const k1 = ease(seg(t, 4.8, 5.4)) * out, k2 = ease(seg(t, 5.9, 6.6)) * out, kr = ease(seg(t, 5.2, 6.0)) * out;
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  if (k1 > 0) { x.globalAlpha = k1; x.fillStyle = PAPER; x.font = '600 40px Mono'; if ('letterSpacing' in x) x.letterSpacing = '12px'; x.fillText(`SEASON 2 · EPISODE ${EP}`, W / 2 + 6, 668); if ('letterSpacing' in x) x.letterSpacing = '0px'; }
+  if (kr > 0) { x.globalAlpha = kr; x.fillStyle = RED; const rw = 220 * kr; x.fillRect(W / 2 - rw / 2, 708, rw, 5); }
+  if (k2 > 0) { x.globalAlpha = k2; x.fillStyle = PAPER; x.font = 'italic 400 64px LoraI'; x.fillText('The Towns That Fought Back', W / 2, 800 + (1 - k2) * 10); }
+  x.restore(); x.globalAlpha = 1;
+  x.globalCompositeOperation = 'overlay'; x.globalAlpha = .07; x.fillStyle = GRAIN[Math.floor(t * 30) % 6]; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1 - out; x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+}
+window.render = render;
+(async () => {
+  await Promise.all(['italic 400 64px LoraI', '600 40px Mono'].map(f => document.fonts.load(f)));
+  LOGO = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = 'brand/MillTown_logo_stacked_for_dark.png'; });
+  makeGrain(); STAMP = makeStamp(); window.DUR = 10; window.READY = true; render(0);
+})();
+</script></body></html>
