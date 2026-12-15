@@ -1,0 +1,232 @@
+{
+"dur": 52.04,
+"scenes": [
+{
+"type": "check",
+"t0": 0,
+"big": "A TICKET FOR\nTHE TITANIC?",
+"bigOut": 2.9,
+"dateAt": {
+"T": 0.56
+},
+"payAt": {
+"T": 8.36
+},
+"cancelAt": {
+"T": 15.493
+},
+"doubtAt": {
+"T": 19.173
+},
+"t1": 20.913
+},
+{
+"type": "photo",
+"t0": 20.913,
+"img": "c_mh1910",
+"place": "MILTON S. HERSHEY",
+"tag": "MILTON S. HERSHEY · 1910 (PUBLIC DOMAIN)",
+"fy": 0.25,
+"z": [
+1.0,
+1.08
+],
+"stampText": "HOME EARLY",
+"stampAt": {
+"T": 23.983
+},
+"t1": 28.508
+},
+{
+"type": "cal",
+"t0": 28.508,
+"img": "c_titanic",
+"grade": "b",
+"full": 1,
+"fx": 0.45,
+"tag": "RMS TITANIC LEAVES SOUTHAMPTON\n10 APRIL 1912 (PUBLIC DOMAIN)",
+"marks": [
+{
+"d": 7,
+"label": "HOME",
+"at": {
+"T": 29.658
+}
+},
+{
+"d": 10,
+"label": "SAILS",
+"at": {
+"T": 33.838
+}
+},
+{
+"d": 15,
+"label": "SINKS",
+"red": 1,
+"at": {
+"T": 37.418
+}
+}
+],
+"t1": 38.95
+},
+{
+"type": "photo",
+"t0": 38.95,
+"img": "c_mh1905",
+"fy": 0.2,
+"z": [
+1.0,
+1.1
+],
+"tag": "MILTON S. HERSHEY · 1905 (PUBLIC DOMAIN)",
+"stampText": "33 MORE YEARS",
+"stampAt": {
+"T": 40.02
+},
+"split": {
+"img": "c_kiss1",
+"at": {
+"T": 42.36
+},
+"fx": 0.62,
+"grade": "m",
+"full": 1,
+"z": [
+1.0,
+1.12
+],
+"place": "CHOCOLATE AVENUE",
+"tag": "A KISS-SHAPED STREETLIGHT, CHOCOLATE AVENUE\nHERSHEY · 2009 (PUBLIC DOMAIN)"
+},
+"t1": 45.83
+},
+{
+"type": "end",
+"t0": 45.83,
+"thumb": "thumb_hershey",
+"ep": "MILTON HERSHEY'S PERFECT TOWN",
+"t1": 52.04
+}
+],
+"subs": [
+{
+"t0": 0.3,
+"t1": 3.82,
+"text": "In December 1911, Milton Hershey"
+},
+{
+"t0": 3.84,
+"t1": 6.55,
+"text": "wrote a check for $300."
+},
+{
+"t0": 7.0,
+"t1": 9.77,
+"text": "It was made out to the White Star Line,"
+},
+{
+"t0": 10.08,
+"t1": 12.533,
+"text": "the company that owned the Titanic."
+},
+{
+"t0": 13.033,
+"t1": 15.933,
+"text": "His town's archive says it was a deposit"
+},
+{
+"t0": 15.953,
+"t1": 17.213,
+"text": "on a first-class cabin."
+},
+{
+"t0": 17.233,
+"t1": 20.363,
+"text": "Some historians doubt that."
+},
+{
+"t0": 21.063,
+"t1": 22.733,
+"text": "What's certain is this."
+},
+{
+"t0": 22.983,
+"t1": 24.913,
+"text": "Business called him home early,"
+},
+{
+"t0": 25.003,
+"t1": 28.158,
+"text": "so he sailed on a German liner instead."
+},
+{
+"t0": 28.658,
+"t1": 30.358,
+"text": "He was home on 7 April 1912."
+},
+{
+"t0": 30.378,
+"t1": 33.818,
+"text": "Three days later, the Titanic sailed."
+},
+{
+"t0": 33.838,
+"t1": 38.4,
+"text": "Five days after that, it sank."
+},
+{
+"t0": 39.1,
+"t1": 41.72,
+"text": "He lived 33 more years,"
+},
+{
+"t0": 41.74,
+"t1": 45.43,
+"text": "and gave his fortune to a school for orphans."
+},
+{
+"t0": 46.03,
+"t1": 49.64,
+"text": "The whole story of his town is on Mill Town."
+}
+],
+"voice": [
+{
+"id": "t01",
+"t": 0.3,
+"d": 6.25
+},
+{
+"id": "t02",
+"t": 7.0,
+"d": 5.533
+},
+{
+"id": "t03",
+"t": 13.033,
+"d": 7.33
+},
+{
+"id": "t04",
+"t": 21.063,
+"d": 7.095
+},
+{
+"id": "t05",
+"t": 28.658,
+"d": 9.742
+},
+{
+"id": "t06",
+"t": 39.1,
+"d": 6.33
+},
+{
+"id": "t07",
+"t": 46.03,
+"d": 3.61
+}
+]
+}

@@ -1,0 +1,19 @@
+function render(t) {
+  NOW = t; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; ground();
+  const s = FILM.scenes.find(s => t >= s.t0 && t < s.t1) || FILM.scenes[FILM.scenes.length - 1]; if (!s) return;
+  ERA = 'b'; SUBY = s.type === 'end' ? 1400 : 1250; (SCN[s.type] || ground)(t, s);
+  if (s.type === 'end' && t < s.t0 + .3) { const p = FILM.scenes[FILM.scenes.indexOf(s) - 1]; if (p) { x.save(); x.globalAlpha = 1 - seg(t, s.t0, s.t0 + .3); SCN[p.type](t, p); x.restore(); } }
+  subs(t);
+}
+window.render = render;
+window.TEXTS = t => { REC = []; render(t); const r = REC; REC = null; return r; };
+(async () => {
+  await Promise.all(['400 40px Sans', '500 40px Sans', '700 40px Sans', '400 40px Mono', '600 40px Mono', 'italic 400 40px SerifI', '700 40px RC', '800 40px RC'].map(f => document.fonts.load(f)));
+  FILM = await (await fetch(new URLSearchParams(location.search).get('film') || 'film.json')).json();
+  SIZES = await (await fetch('assets/sizes.json')).json();
+  SPECK = makeSpeck(); makeGrain(); BADGE = await load('brand/MillTown_logo_stacked_for_dark.png');
+  const names = new Set(); JSON.stringify(FILM, (k, v) => { if (typeof v === 'string' && SIZES[v]) names.add(v); return v; });
+  await Promise.all([...names].map(n => load(`assets/${n}.jpg`).then(im => { if (im) { im._n = n; IM[n] = im; } })));
+  window.DUR = FILM.dur; window.READY = true; render(0);
+})();
+</script></body></html>
