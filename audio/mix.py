@@ -5,7 +5,7 @@ Timing from ../film.json and cues.json.
 THE SCORE (original, written in code; D major / B minor, 66 BPM): ONE score on ONE continuous bar grid (user rule: one continuous
   soundtrack, never two at once, no switching). Every bar's chord comes from one global timeline; each chapter has its own colour,
   and when a chapter changes the old colour fades out over two bars while the new one fades in on the same chords.
-  The Hershey motif is a music box. Cold open: it plays sweetly, then slowly goes out of tune (the pins bend flat) as the clubs come
+  The music box was removed at the user's request (2026-12-15); the motif lives only in the piano, flute, clarinet, horn and violins. Cold open: it plays sweetly, then slowly goes out of tune (the pins bend flat) as the clubs come
   down Chocolate Avenue. Act 1 (the man): warm piano and strings, the music box on chapter downbeats (alone: the rest of the score drops out under it),
   harp in the perfect town. Act 2 (the fight): B minor, the music box sour (detuned), a low cello pulse; on 7 April the score thins
   to a low drone. Act 3 (what's left): the motif comes back whole but slower, on piano, then the music box again; the close turns to
@@ -131,6 +131,7 @@ mus = S.render(ev, dur=DUR, master=False)[:N]
 if len(mus) < N: mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
 # the music box notes (modal synth), each bent flat by its 'sour' amount over its length
 box = np.zeros((N, 2), np.float32); bspan = []
+mb = []   # user, 2026-12-15: remove the music box ("bell") entirely; only the score underneath plays
 for t0, p, d, v, g, sour in mb:
     if t0 >= DUR - 1: continue
     y = P.pluck('music_box', p, None, v, bend=[(0, 0), (d, sour)] if sour else None) if sour else P.pluck('music_box', p, None, v)
@@ -189,7 +190,7 @@ for k, v in VO.items():
 g = np.ones(N)
 for a, b in spans_v: g[int(a * SR):int(b * SR)] = np.minimum(g[int(a * SR):int(b * SR)], .36)
 g = uniform_filter1d(g, int(.5 * SR)); mus *= g[:, None]
-out = mus * 14.0 + fx * .7 + voc
+out = mus * 22.0 + fx * .7 + voc   # +4 dB: the score alone, without the music box, at the series level under the voice
 vm = np.zeros(N, bool)
 for a, b in spans_v: vm[int(a * SR):int(b * SR)] = True
 def rms(a): return np.sqrt(np.mean(a ** 2)) + 1e-12
@@ -213,5 +214,5 @@ out = out.astype(np.float32); np.save(os.path.join(D, 'out/premix.npy'), out)
 out = np.stack([tp_chunks(limit(out[:, c], .5).astype(np.float32), .45) for c in range(2)], 1)
 os.makedirs(os.path.join(D, 'out'), exist_ok=True); sf.write(os.path.join(D, 'out/mix.wav'), out.astype(np.float32), SR)
 def db(a): return 20 * np.log10(rms(a))
-print('mix', round(DUR, 1), 's | voice', round(db(voc[vm]), 1), 'bed under voice', round(db((mus * 14 + fx * .7)[vm]), 1), 'music alone', round(db((mus * 14)[~vm]), 1),
+print('mix', round(DUR, 1), 's | voice', round(db(voc[vm]), 1), 'bed under voice', round(db((mus * 22 + fx * .7)[vm]), 1), 'music alone', round(db((mus * 22)[~vm]), 1),
       '| music-box notes', len(mb), '| events', len(ev))
