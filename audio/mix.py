@@ -35,7 +35,7 @@ PROG = {'maj': ['D', 'Bm', 'G', 'A'], 'maj2': ['D', 'G', 'Bm', 'A'], 'min': ['Bm
         'turn': ['Bm', 'G', 'D', 'A'], 's2': ['Dm', 'Bb', 'Dm', 'A']}
 MOTIF = [(0, 'A4', 1), (1, 'D5', 1), (2, 'F#5', 1), (3, 'E5', 1), (4, 'D5', 2), (6, 'B4', 1), (7, 'A4', 1),
          (8, 'G4', 1), (9, 'B4', 1), (10, 'A4', 2), (12, 'F#4', 1), (13, 'E4', 1), (14, 'D4', 2)]   # 4 bars, over D Bm G A
-title = next(s for s in SC if s['type'] == 'title'); endcard = next(s for s in SC if s['type'] == 'end')
+title = next(s for s in SC if s['type'] == 'title'); endcard = next(s for s in SC if s['type'] in ('end', 'send'))
 cards = [s for s in SC if s['type'] == 'tablet']
 CHAPS = [c['chapter'] for c in CU['scenes'] if c['type'] == 'tablet']
 G0 = VO['h01']['t'] - BEAT
