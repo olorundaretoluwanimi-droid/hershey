@@ -7,10 +7,10 @@ html,body{margin:0;background:#161514;overflow:hidden}canvas{display:block}
 </style></head><body><canvas id="c" width="1920" height="1080"></canvas>
 <script>
 // Mill Town · Season 2 title card, 10 s, straight after each Season 2 episode's cold open. Same every week except two values:
-//   ?year=1937&ep=1        (the episode's stamped year, and its number in the season)
-// 0–0.8 s Ink + grain · 0.8 the year stamps in, red, centre (thud) · 2.2 the year fades, 2.8 the stacked logo fades in (whistle)
-// 4.8 "SEASON 2 · EPISODE n" (Plex Mono, Paper) with a red rule · 5.9 "The Towns That Fought Back" (Lora Italic, Paper)
-// 8.8–10 everything fades to black. Colours: Ink #161514, Paper #F2EDE3, Signal red #D63C34 and the logo's own red. render(t) is deterministic.
+//   ?ep=1        (the episode's number in the season; ep= empty shows just SEASON 2)
+// 0–0.6 s Ink + grain · 0.6–1.4 the stacked logo fades in (the Mill Town whistle starts with it) · 2.6 "SEASON 2 · EPISODE n" (Plex Mono, Paper)
+// 3.0 a red rule · 3.7 "The Towns That Fought Back" (Lora Italic, Paper) · 8.8–10 fade to black. No stamped year (user, 2026-12-15).
+// Colours: Ink #161514, Paper #F2EDE3, Signal red #D63C34 and the logo's own red. render(t) is deterministic.
 const W = 1920, H = 1080, cv = document.getElementById('c'), x = cv.getContext('2d');
 const INK = '#161514', PAPER = '#F2EDE3', RED = '#D63C34';
 const Q = new URLSearchParams(location.search), YEAR = Q.get('year') || '1937', EP = Q.has('ep') ? Q.get('ep') : '1';
@@ -30,16 +30,11 @@ function render(t) {
   x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = INK; x.fillRect(0, 0, W, H);
   const out = 1 - ease(seg(t, 8.8, 10)), z = 1 + .035 * seg(t, 0, 10);
   x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
-  // the year: stamps in at 0.8 s (from 1.5×, 0.14 s, a small shake), then rises and dims behind the logo
-  const ks = seg(t, .8, .94);
-  if (ks > 0) { const up = ease(seg(t, 2.2, 3.0)), sc = (1.5 - .5 * eo(ks)) * (1 - .12 * up), sh = t > .94 && t < 1.25 ? (1 - (t - .94) / .31) * 6 : 0;
-    x.save(); x.globalAlpha = ks * (1 - up) * out; x.translate(W / 2 + sh * Math.sin(t * 90), 540 - 60 * up + sh * Math.cos(t * 77)); x.rotate(-3 * Math.PI / 180); x.scale(sc, sc);
-    x.drawImage(STAMP, -STAMP.width / 2, -STAMP.height / 2); x.restore(); }
   // the stacked logo
-  const LH = 400, lw = LH * LOGO.width / LOGO.height, ly = 150, kl = ease(seg(t, 2.8, 3.6)) * out;
+  const LH = 400, lw = LH * LOGO.width / LOGO.height, ly = 150, kl = ease(seg(t, .6, 1.4)) * out;
   if (kl > 0) { x.globalAlpha = kl; x.imageSmoothingQuality = 'high'; x.drawImage(LOGO, (W - lw) / 2, ly + (1 - kl) * 14, lw, LH); }
   // SEASON 2 · EPISODE n, a red rule, the season's name
-  const k1 = ease(seg(t, 4.8, 5.4)) * out, k2 = ease(seg(t, 5.9, 6.6)) * out, kr = ease(seg(t, 5.2, 6.0)) * out;
+  const k1 = ease(seg(t, 2.6, 3.2)) * out, k2 = ease(seg(t, 3.7, 4.4)) * out, kr = ease(seg(t, 3.0, 3.8)) * out;
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   if (k1 > 0) { x.globalAlpha = k1; x.fillStyle = PAPER; x.font = '600 40px Mono'; if ('letterSpacing' in x) x.letterSpacing = '12px'; x.fillText(EP ? `SEASON 2 · EPISODE ${EP}` : 'SEASON 2', W / 2 + 6, 668); if ('letterSpacing' in x) x.letterSpacing = '0px'; }
   if (kr > 0) { x.globalAlpha = kr; x.fillStyle = RED; const rw = 220 * kr; x.fillRect(W / 2 - rw / 2, 708, rw, 5); }
@@ -52,6 +47,6 @@ window.render = render;
 (async () => {
   await Promise.all(['italic 400 64px LoraI', '600 40px Mono'].map(f => document.fonts.load(f)));
   LOGO = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = 'brand/MillTown_logo_stacked_for_dark.png'; });
-  makeGrain(); STAMP = makeStamp(); window.DUR = 10; window.READY = true; render(0);
+  makeGrain(); window.DUR = 10; window.READY = true; render(0);
 })();
 </script></body></html>
