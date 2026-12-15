@@ -13,7 +13,7 @@ html,body{margin:0;background:#161514;overflow:hidden}canvas{display:block}
 // 8.8–10 everything fades to black. Colours: Ink #161514, Paper #F2EDE3, Signal red #D63C34 and the logo's own red. render(t) is deterministic.
 const W = 1920, H = 1080, cv = document.getElementById('c'), x = cv.getContext('2d');
 const INK = '#161514', PAPER = '#F2EDE3', RED = '#D63C34';
-const Q = new URLSearchParams(location.search), YEAR = Q.get('year') || '1937', EP = Q.get('ep') || '1';
+const Q = new URLSearchParams(location.search), YEAR = Q.get('year') || '1937', EP = Q.has('ep') ? Q.get('ep') : '1';
 const clamp = v => Math.max(0, Math.min(1, v)), seg = (t, a, b) => clamp((t - a) / (b - a)), ease = k => k * k * (3 - 2 * k), eo = k => 1 - Math.pow(1 - k, 3);
 let LOGO = null, STAMP = null; const GRAIN = [];
 function rnd(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
@@ -41,7 +41,7 @@ function render(t) {
   // SEASON 2 · EPISODE n, a red rule, the season's name
   const k1 = ease(seg(t, 4.8, 5.4)) * out, k2 = ease(seg(t, 5.9, 6.6)) * out, kr = ease(seg(t, 5.2, 6.0)) * out;
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  if (k1 > 0) { x.globalAlpha = k1; x.fillStyle = PAPER; x.font = '600 40px Mono'; if ('letterSpacing' in x) x.letterSpacing = '12px'; x.fillText(`SEASON 2 · EPISODE ${EP}`, W / 2 + 6, 668); if ('letterSpacing' in x) x.letterSpacing = '0px'; }
+  if (k1 > 0) { x.globalAlpha = k1; x.fillStyle = PAPER; x.font = '600 40px Mono'; if ('letterSpacing' in x) x.letterSpacing = '12px'; x.fillText(EP ? `SEASON 2 · EPISODE ${EP}` : 'SEASON 2', W / 2 + 6, 668); if ('letterSpacing' in x) x.letterSpacing = '0px'; }
   if (kr > 0) { x.globalAlpha = kr; x.fillStyle = RED; const rw = 220 * kr; x.fillRect(W / 2 - rw / 2, 708, rw, 5); }
   if (k2 > 0) { x.globalAlpha = k2; x.fillStyle = PAPER; x.font = 'italic 400 64px LoraI'; x.fillText('The Towns That Fought Back', W / 2, 800 + (1 - k2) * 10); }
   x.restore(); x.globalAlpha = 1;
