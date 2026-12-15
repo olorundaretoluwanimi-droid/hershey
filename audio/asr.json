@@ -1,0 +1,770 @@
+[
+ {
+  "id": "h01",
+  "ratio": 0.897,
+  "want": "There is a town in Pennsylvania where the streetlights are shaped like chocolate Kisses.",
+  "got": "There is a town in Pennsylvania where the street lights are shaped like chocolate kisses."
+ },
+ {
+  "id": "h02",
+  "ratio": 1.0,
+  "want": "The main street is Chocolate Avenue. Its side streets are named for cocoa beans. On a warm day, the air smells of chocolate.",
+  "got": "The main street is Chocolate Avenue.  Its side streets are named for cocoa beans.  On a warm day, the air smells of chocolate."
+ },
+ {
+  "id": "h03",
+  "ratio": 1.0,
+  "want": "One man built almost all of it. The factory, the houses, the trolley, the park, the school, the hotel. When the Depression came, he kept on building, so the men here would have work.",
+  "got": "One man built almost all of it, the factory, the houses, the trolley, the park, the school,  the hotel.  When the Depression came, he kept on building, so the men here would have work."
+ },
+ {
+  "id": "h04",
+  "ratio": 0.857,
+  "want": "And on the seventh of April, nineteen thirty-seven, his neighbours came down Chocolate Avenue with clubs and baseball bats, and went into his factory after his own workers.",
+  "got": "And on the 7th of April, 1937, his neighbors came down Chocolate Avenue with clubs and baseball bats and went into his factory after his own workers."
+ },
+ {
+  "id": "h05",
+  "ratio": 1.0,
+  "want": "They weren't police. They weren't hired guards. They were dairy farmers, and men who worked the same machines.",
+  "got": "They weren't police. They weren't hired guards. They were dairy farmers and men who worked the same machines."
+ },
+ {
+  "id": "h06",
+  "ratio": 0.923,
+  "want": "Sixty-five years later, the same town filled the streets again. This time, to stop the company from being sold.",
+  "got": "65 years later, the same town filled the streets again, this time to stop the company from being sold."
+ },
+ {
+  "id": "h07",
+  "ratio": 1.0,
+  "want": "This is the story of Hershey, Pennsylvania, and of Milton Hershey, the man who built it. The town that fought for its boss. Twice.",
+  "got": "This is the story of Hershey, Pennsylvania, and of Milton Hershey, the man who built it.  The town that fought for its boss. Twice."
+ },
+ {
+  "id": "a01",
+  "ratio": 0.333,
+  "want": "Philadelphia, eighteen seventy-six.",
+  "got": "Philadelphia, 1876."
+ },
+ {
+  "id": "a02",
+  "ratio": 0.913,
+  "want": "Milton Hershey was born in eighteen fifty-seven, on a farm in Derry Township, Pennsylvania, a few miles from where his town would stand.",
+  "got": "Milton Hershey was born in 1857 on a farm in Derry Township, Pennsylvania, a few miles  from where his town would stand."
+ },
+ {
+  "id": "a03",
+  "ratio": 1.0,
+  "want": "His family were Mennonites. His father, Henry, was a dreamer who chased one scheme after another and never stayed long. His mother, Fanny, was the opposite: strict, careful, and certain that work came first.",
+  "got": "His family were Mennonites.  His father, Henry, was a dreamer who chased one scheme after another and never stayed long.  His mother, Fanny, was the opposite, strict, careful, and certain that work came first."
+ },
+ {
+  "id": "a04",
+  "ratio": 0.968,
+  "want": "Milton left school at about fourteen. A job with a printer didn't last. Then he was apprenticed to a candy maker in Lancaster, Joseph Royer, for four years. That one stuck.",
+  "got": "Milton left school at about 14.  A job with a printer didn't last.  Then he was apprenticed to a candy maker in Lancaster,  Joseph Royer, for four years.  That one stuck."
+ },
+ {
+  "id": "a05",
+  "ratio": 0.82,
+  "want": "At eighteen, in eighteen seventy-six, the year America turned a hundred, he opened his own candy shop in Philadelphia. His mother and his aunt came to help him wrap the sweets.",
+  "got": "At 18, in 1876, the year America turned 100,  he opened his own candy shop in Philadelphia.  His mother and his aunt came to help him wrap the suite."
+ },
+ {
+  "id": "a06",
+  "ratio": 1.0,
+  "want": "It lasted about six years. Then it failed.",
+  "got": "It lasted about six years, then it failed."
+ },
+ {
+  "id": "a07",
+  "ratio": 1.0,
+  "want": "He went west, to Denver, and worked for a candy maker there. That's where he learned something that would change everything. Caramels made with fresh milk stayed soft, and tasted better, and kept longer.",
+  "got": "He went west, to Denver, and worked for a candy maker there.  That's where he learned something that would change everything.  Caramels made with fresh milk stayed soft, and tasted better, and kept longer."
+ },
+ {
+  "id": "a08",
+  "ratio": 0.909,
+  "want": "He tried Chicago. He tried New Orleans. He tried New York, where his business lasted three years, and closed in eighteen eighty-six.",
+  "got": "He tried Chicago, he tried New Orleans, he tried New York, where his business lasted three  years and closed in 1886."
+ },
+ {
+  "id": "a09",
+  "ratio": 0.936,
+  "want": "He came home to Lancaster almost broke. His mother's family had lent him money before, and some of them wouldn't lend him any more.",
+  "got": "He came home to Lancaster almost broke.  His mother's family had lent him money before,  and some of them wouldn't lend him anymore."
+ },
+ {
+  "id": "a10",
+  "ratio": 1.0,
+  "want": "So he tried one more time. Caramels, made with fresh milk. The Lancaster Caramel Company.",
+  "got": "So he tried one more time.  Caramels made with fresh milk.  The Lancaster Caramel Company."
+ },
+ {
+  "id": "a11",
+  "ratio": 0.889,
+  "want": "This time it worked. By the early eighteen-nineties, it had two factories and more than thirteen hundred workers, and its caramels were shipped as far as England.",
+  "got": "This time it worked. By the early 1890s it had two factories and more than 1300 workers,  and its caramels were shipped as far as England."
+ },
+ {
+  "id": "b01",
+  "ratio": 0.333,
+  "want": "Chicago, eighteen ninety-three.",
+  "got": "Chicago 1893"
+ },
+ {
+  "id": "b02",
+  "ratio": 0.914,
+  "want": "In eighteen ninety-three, Chicago held a World's Fair, the World's Columbian Exposition. If you watched our last episode, you've been here before. This is the fair where Bethlehem's giant axle turned the first Ferris wheel.",
+  "got": "In 1893, Chicago held a World's Fair, the world's Colombian exposition.  If you watched our last episode, you've been here before.  This is the fair where Bethlehem's giant axle turned the first ferris wheel."
+ },
+ {
+  "id": "b03",
+  "ratio": 1.0,
+  "want": "Milton Hershey, now a rich caramel man, went to see it. In one of the great halls, a German company was showing machines that made chocolate. They roasted the beans, ground them, mixed them, and pressed the chocolate into bars, all in front of the crowd.",
+  "got": "Milton Hershey, now a rich caramel man, went to see it.  In one of the great halls, a German company was showing machines that made chocolate.  They roasted the beans, ground them, mixed them, and pressed the chocolate into bars,  all in front of the crowd."
+ },
+ {
+  "id": "b04",
+  "ratio": 1.0,
+  "want": "Hershey stood and watched them for hours. When the fair was over, he bought them, and had them shipped to Lancaster.",
+  "got": "Hershey stood and watched them for hours. When the fair was over, he bought them and had them shipped to Lancaster."
+ },
+ {
+  "id": "b05",
+  "ratio": 1.0,
+  "want": "At first, the chocolate was just a coating for his caramels. But in those years, milk chocolate was a Swiss secret. The Swiss made it, and they kept the recipe to themselves. In America it was a luxury, imported and expensive.",
+  "got": "At first, the chocolate was just a coating for his caramels, but in those years milk chocolate  was a Swiss secret.  The Swiss made it, and they kept the recipe to themselves.  In America, it was a luxury, imported and expensive."
+ },
+ {
+  "id": "b06",
+  "ratio": 0.966,
+  "want": "Hershey believed caramels were a fad, and that chocolate was for good. So in nineteen hundred, he did something his family must have thought was mad. He sold the caramel company, the one thing that had ever worked for him, for one million dollars.",
+  "got": "Hershey believed caramels were a fad, and that chocolate was for good.  So in 1900, he did something his family must have thought was mad.  He sold the caramel company, the one thing that had ever worked for him, for one million  dollars."
+ },
+ {
+  "id": "b07",
+  "ratio": 1.0,
+  "want": "He kept the chocolate machines. And he went looking for milk.",
+  "got": "He kept the chocolate machines, and he went looking for milk."
+ },
+ {
+  "id": "c01",
+  "ratio": 0.25,
+  "want": "Derry Church, nineteen-oh-three.",
+  "got": "Dairy Church, 1903"
+ },
+ {
+  "id": "c02",
+  "ratio": 0.944,
+  "want": "He found it where he'd started. Derry Church was a crossroads in the farmland of Dauphin County, close to the farm where he was born. A church, a few houses, and dairy farms in every direction.",
+  "got": "He found it where he'd started.  Dairy Church was a crossroads in the farmland of Dolphin County,  close to the farm where he was born.  A church, a few houses, and dairy farms in every direction."
+ },
+ {
+  "id": "c03",
+  "ratio": 1.0,
+  "want": "It had everything a milk chocolate factory needed. Fresh milk from the farms around it. Clean water from the creeks. A railroad line to bring in sugar and cocoa beans. And families who were used to hard work.",
+  "got": "It had everything a milk chocolate factory needed.  Fresh milk from the farms around it,  clean water from the creeks,  a railroad line to bring in sugar and cocoa beans,  and families who were used to hard work."
+ },
+ {
+  "id": "c04",
+  "ratio": 0.909,
+  "want": "In the spring of nineteen-oh-three, in a cornfield, they started building. It would be the biggest chocolate factory in the world.",
+  "got": "In the spring of 1903, in a cornfield, they started building.  It would be the biggest chocolate factory in the world."
+ },
+ {
+  "id": "c05",
+  "ratio": 1.0,
+  "want": "There was still one problem. Hershey didn't know how to make milk chocolate. Nobody in America did. Milk spoils. The Swiss used dried milk. Hershey wanted fresh milk, by the tank load.",
+  "got": "There was still one problem.  Hershey didn't know how to make milk chocolate.  Nobody in America did.  Milk spoils.  The Swiss used dried milk.  Hershey wanted fresh milk by the tank load."
+ },
+ {
+  "id": "c06",
+  "ratio": 1.0,
+  "want": "So he experimented, for months. He boiled milk and sugar slowly, in vacuum kettles, until it thickened, and then worked the cocoa in. The result tasted different from Swiss chocolate. A little tangy. Americans loved it anyway.",
+  "got": "So he experimented, for months.  He boiled milk and sugar slowly, in vacuum kettles, until it thickened, and then worked  the cocoa in.  The result tasted different from Swiss chocolate, a little tangy.  Americans loved it anyway."
+ },
+ {
+  "id": "c07",
+  "ratio": 0.917,
+  "want": "The factory opened in nineteen-oh-five. Hershey sold his chocolate cheaply, a nickel a bar, so almost anyone could buy one. And they did.",
+  "got": "The factory opened in 1905.  Hershey sold his chocolate cheaply, a nickel a bar,  so almost anyone could buy one.  And they did."
+ },
+ {
+  "id": "c08",
+  "ratio": 0.917,
+  "want": "Around the factory, a town began to grow. In February nineteen-oh-six, a new post office delivered its first mail. Its name was Hershey.",
+  "got": "Around the factory, a town began to grow.  In February, 1906, a new post office delivered its first mail.  Its name was Hershey."
+ },
+ {
+  "id": "d01",
+  "ratio": 0.333,
+  "want": "Hershey, nineteen-oh-nine.",
+  "got": "Hershey 1909"
+ },
+ {
+  "id": "d02",
+  "ratio": 1.0,
+  "want": "Hershey had seen the company towns of his time. Rows of identical shacks, rented from the boss, with a company store at the end of the street. He wanted something else.",
+  "got": "Hershey had seen the company towns of his time.  Rows of identical shacks, rented from the boss,  with a company store at the end of the street.  He wanted something else."
+ },
+ {
+  "id": "d03",
+  "ratio": 1.0,
+  "want": "His town would have tree-lined streets, and houses of brick and stone, each a little different from the next. Many had indoor bathrooms, electric light and central heating, at a time when plenty of American homes had none of them. Workers could rent, or buy their own.",
+  "got": "His town would have tree-lined streets and houses of brick and stone, each a little different  from the next.  Many had indoor bathrooms, electric light, and central heating at a time when plenty of  American homes had none of them.  Workers could rent or buy their own."
+ },
+ {
+  "id": "d04",
+  "ratio": 1.0,
+  "want": "The main street was Chocolate Avenue. The streets that crossed it were named for places where cocoa grew: Java, Caracas, Granada, Trinidad.",
+  "got": "The main street was Chocolate Avenue.  The streets that crossed it were named for places where cocoa grew.  Java, Caracas, Granada, Trinidad."
+ },
+ {
+  "id": "d05",
+  "ratio": 0.911,
+  "want": "There was a trolley line out to the farms and the towns nearby. A bank. A department store. A zoo. And in nineteen-oh-seven, a park, where workers' families picnicked on Sunday afternoons. It's a theme park now. Hersheypark.",
+  "got": "There was a trolley line out to the farms and the towns nearby.  A bank, a department store, a zoo, and in 1907, a park, where workers' families picnicked on  Sunday afternoons.  It's a theme park now.  Hershey Park."
+ },
+ {
+  "id": "d06",
+  "ratio": 0.913,
+  "want": "That same year, nineteen-oh-seven, the factory started making a small drop of chocolate, wrapped by hand in silver foil. The Hershey's Kiss.",
+  "got": "That same year, 1907, the factory started making a small drop of chocolate, wrapped by hand in silver foil.  The Hershey's Kiss."
+ },
+ {
+  "id": "d07",
+  "ratio": 0.923,
+  "want": "Milton Hershey had married late, in eighteen ninety-eight, to Catherine Sweeney. Everyone called her Kitty. They loved each other deeply, and they could not have children.",
+  "got": "Milton Hershey had married late, in 1898, to Catherine Sweeney.  Everyone called her Kitty.  They loved each other deeply, and they could not have children."
+ },
+ {
+  "id": "d08",
+  "ratio": 0.891,
+  "want": "So in November nineteen-oh-nine, they signed a deed of trust, and gave four hundred and eighty-six acres of farmland for a school. The Hershey Industrial School, for orphan boys. The first four boys arrived the next year. They lived in the farmhouse where Milton was born.",
+  "got": "So in November 1909, they signed a deed of trust and gave 486 acres of farmland for a school.  The Hershey Industrial School for Orphan Boys.  The first four boys arrived the next year. They lived in the farmhouse where Milton was born."
+ },
+ {
+  "id": "d09",
+  "ratio": 0.864,
+  "want": "In the town's archive, there's a cancelled check for three hundred dollars, written to the White Star Line on the eighteenth of December, nineteen eleven. The archive says it was a deposit for a first-class cabin on the Titanic's first voyage.",
+  "got": "In the town's archive, there's a canceled check for $300 written to the White Star Line  on the 18th of December 1911.  The archive says it was a deposit for a first-class cabin on the Titanic's first voyage."
+ },
+ {
+  "id": "d10",
+  "ratio": 0.925,
+  "want": "Some historians doubt the check was for that ship. What's certain is that business called Hershey home early that spring, and he sailed on a German liner instead. He was back in his town on the seventh of April, nineteen twelve. The Titanic sailed three days later.",
+  "got": "Some historians doubt the Czech was for that ship.  What's certain is that business called Hershey home early that spring,  and he sailed on a German liner instead.  He was back in his town on the 7th of April 1912.  The Titanic sailed three days later."
+ },
+ {
+  "id": "d11",
+  "ratio": 0.914,
+  "want": "Kitty was often ill in those years. She died in March nineteen fifteen. Milton Hershey never married again.",
+  "got": "Kitty was often ill in those years.  She died in March 1915.  Milton Hershey never married again."
+ },
+ {
+  "id": "e01",
+  "ratio": 0.4,
+  "want": "Hershey, nineteen eighteen.",
+  "got": "Hershey, 1918."
+ },
+ {
+  "id": "e02",
+  "ratio": 0.906,
+  "want": "Three years after Kitty died, on the thirteenth of November, nineteen eighteen, two days after the First World War ended, Milton Hershey quietly signed over his fortune.",
+  "got": "Three years after Kitty died, on the 13th of November, 1918, two days after the First World War ended,  Milton Hershey quietly signed over his fortune."
+ },
+ {
+  "id": "e03",
+  "ratio": 0.778,
+  "want": "Five thousand shares. His controlling stake in the Hershey Chocolate Company. About sixty million dollars at the time.",
+  "got": "5,000 shares. His controlling steak in the Hershey Chocolate Company. About 60 million dollars at the time."
+ },
+ {
+  "id": "e04",
+  "ratio": 1.0,
+  "want": "He gave it all to the school's trust. The orphan boys would own the chocolate company.",
+  "got": "He gave it all to the school's trust.  The orphan boys would own the chocolate company."
+ },
+ {
+  "id": "e05",
+  "ratio": 0.913,
+  "want": "He told almost no one. The newspapers only found out five years later, in nineteen twenty-three, when The New York Times reported it.",
+  "got": "He told almost no one. The newspapers only found out five years later, in 1923, when the New York Times reported it."
+ },
+ {
+  "id": "e06",
+  "ratio": 1.0,
+  "want": "It meant something nobody in the town could have guessed. From then on, the company, the school, and most of the town around them were tied together in one knot. Whatever happened to the chocolate would happen to all of them.",
+  "got": "It meant something nobody in the town could have guessed.  From then on, the company, the school, and most of the town around them were tied together  in one knot.  Whatever happened to the chocolate would happen to all of them."
+ },
+ {
+  "id": "f01",
+  "ratio": 0.4,
+  "want": "Hershey, nineteen thirty.",
+  "got": "Hershey 1930"
+ },
+ {
+  "id": "f02",
+  "ratio": 0.814,
+  "want": "In nineteen twenty-nine, the stock market crashed. Across America, factories closed. By nineteen thirty-two, about one worker in four had no job. Men stood in breadlines in every city.",
+  "got": "In 1929, the stock market crashed.  Across America, factories closed.  By 1932, about one worker in four had no job.  Men stood in bread lines in every city."
+ },
+ {
+  "id": "f03",
+  "ratio": 0.967,
+  "want": "People still bought a nickel chocolate bar. The factory kept running. But Hershey worried about the men who built things, the masons, the carpenters, the labourers. So he started building.",
+  "got": "People still bought a nickel chocolate bar.  The factory kept running,  but Hershey worried about the men who built things.  The masons, the carpenters, the laborers.  So he started building."
+ },
+ {
+  "id": "f04",
+  "ratio": 1.0,
+  "want": "As the town's archive tells it, he explained it like this.",
+  "got": "As the town's archive tells it, he explained it like this."
+ },
+ {
+  "id": "f05",
+  "ratio": 1.0,
+  "want": "I have brought about six hundred workmen to this town. If I don't provide work for them, I'll have to feed them. Therefore I have made up my mind that, since building materials are now at the lowest cost level, I am going to build.",
+  "got": "I have brought about six hundred workmen to this town.  If I don't provide work for them, I'll have to feed them.  Therefore, I have made up my mind that, since building materials are now at the lowest cost  level, I am going to build."
+ },
+ {
+  "id": "f06",
+  "ratio": 0.978,
+  "want": "And he did. A community building with a theatre, with a ceiling painted like a Venetian sky. A school. A grand hotel on the hill. A sports arena with no pillars in the way, one of the biggest concrete roofs of its kind. Then a stadium.",
+  "got": "And he did! A community building with a theater, with a ceiling painted like a Venetian sky.  A school, a grand hotel on the hill, a sports arena with no pillars in the way, one of the  biggest concrete roofs of its kind. Then a stadium."
+ },
+ {
+  "id": "f07",
+  "ratio": 0.961,
+  "want": "There's a story, told so often in Hershey that nobody can say for sure it happened, that he once saw a steam shovel digging on one of his building sites. The foreman told him it did the work of forty men. Hershey said, then take it off, and hire forty men.",
+  "got": "There's a story told so often in Hershey that nobody can say for sure it happened.  That he once saw a steam shovel digging on one of his building sites.  The foreman told him it did the work of 40 men.  Hershey said, then take it off and hire 40 men."
+ },
+ {
+  "id": "f08",
+  "ratio": 1.0,
+  "want": "He liked to say that no man at his company lost his job because of the Depression, and that no salaries were cut.",
+  "got": "He liked to say that no man at his company lost his job because of the depression and  that no salaries were cut."
+ },
+ {
+  "id": "f09",
+  "ratio": 1.0,
+  "want": "That was how it looked from the hill. On the factory floor, it looked different. The hours were cut back. The yearly bonuses stopped. And the company was still making money. Millions of dollars of profit, every year of the Depression.",
+  "got": "That was how it looked from the hill.  On the factory floor, it looked different.  The hours were cut back, the yearly bonuses stopped, and the company was still making money.  Millions of dollars of profit.  Every year of the depression."
+ },
+ {
+  "id": "f10",
+  "ratio": 0.926,
+  "want": "The arena, the last of the big buildings before the strike, opened in December nineteen thirty-six. Four months later, it would fill with a very different crowd.",
+  "got": "The Arena, the last of the big buildings before the strike, opened in December 1936.  Four months later, it would fill with a very different crowd."
+ },
+ {
+  "id": "g01",
+  "ratio": 0.333,
+  "want": "Hershey, nineteen thirty-seven.",
+  "got": "Hershey 1937"
+ },
+ {
+  "id": "g02",
+  "ratio": 0.838,
+  "want": "In February nineteen thirty-seven, in Flint, Michigan, autoworkers ended a sit-down strike inside General Motors' plants. They had sat at their machines for forty-four days, and they'd won. We told that story in episode three.",
+  "got": "In February 1937 in Flint, Michigan, auto workers ended a sit-down strike inside General Motors' plants.  They had sat at their machines for 44 days and they'd won.  We told that story in Episode 3."
+ },
+ {
+  "id": "g03",
+  "ratio": 1.0,
+  "want": "The news went through every factory in America. If they could do it at General Motors, they could do it anywhere.",
+  "got": "The news went through every factory in America.  If they could do it at General Motors,  they could do it anywhere."
+ },
+ {
+  "id": "g04",
+  "ratio": 0.932,
+  "want": "In Hershey, the union drive had already started. In January, organisers for the new industrial union federation, the C.I.O., held a secret meeting at a firehouse in Palmyra, the next town down the road. Within weeks, several hundred chocolate workers had signed up.",
+  "got": "In Hershey, the Union Drive had already started.  In January, organizers for the new Industrial Union Federation, the CIO, held a secret meeting  at a firehouse in Palmyra, the next town down the road.  Within weeks, several hundred chocolate workers had signed up."
+ },
+ {
+  "id": "g05",
+  "ratio": 0.969,
+  "want": "They had real complaints. Hours that changed from week to week. Pay cut by the shorter hours. Foremen who decided who got work, and who didn't. And speed-ups on the lines.",
+  "got": "They had real complaints.  Hours that changed from week to week.  Pay cut by the shorter hours.  Foreman who decided who got work and who didn't.  And speed ups on the lines."
+ },
+ {
+  "id": "g06",
+  "ratio": 0.916,
+  "want": "In March, the company agreed to a raise. Sixty cents an hour for men, forty-five for women. Then some of the union's organisers were laid off. The company called it the usual seasonal slowdown. The union called it a broken promise.",
+  "got": "In March, the company agreed to a raise, 60 cents an hour for men, 45 for women.  Then some of the Union's organizers were laid off.  The company called it the usual seasonal slowdown.  The Union called it a broken promise."
+ },
+ {
+  "id": "g07",
+  "ratio": 0.863,
+  "want": "Milton Hershey was seventy-nine. The company was run day to day by its president, William Murrie, who'd worked beside Hershey for more than forty years.",
+  "got": "Milton Hershey was 79.  The company was run day to day by its president, William Murray,  who'd worked beside Hershey for more than 40 years."
+ },
+ {
+  "id": "g08",
+  "ratio": 0.839,
+  "want": "On the second of April, nineteen thirty-seven, at eleven in the morning, the union's president, Russell Behman, a man everyone called Bull, stood outside the factory and waved a red handkerchief.",
+  "got": "On the 2nd of April 1937, at 11 in the morning, the Union's President, Russell Beeman, a man  everyone called Bull, stood outside the factory and waved a red handkerchief."
+ },
+ {
+  "id": "g09",
+  "ratio": 0.933,
+  "want": "Inside, the machines stopped. Within minutes, the biggest chocolate factory in the world was silent.",
+  "got": "Inside, the machine stopped. Within minutes, the biggest chocolate factory in the world was silent."
+ },
+ {
+  "id": "g10",
+  "ratio": 0.792,
+  "want": "Nobody agrees how many sat down. The union said twelve hundred. The company said four hundred. Out of about three thousand people who worked there.",
+  "got": "Nobody agrees how many sat down. The union said 1200. The company said 400.  Out of about 3,000 people who worked there."
+ },
+ {
+  "id": "g11",
+  "ratio": 1.0,
+  "want": "They sat in shifts. A union kitchen fed them. Hundreds climbed onto the factory roofs above Chocolate Avenue, where the whole town could see them. Someone took down the American flag and put up the union's flag.",
+  "got": "They sat in shifts. A Union kitchen fed them. Hundreds climbed onto the factory roofs above  Chocolate Avenue where the whole town could see them. Someone took down the American flag  and put up the Union's flag."
+ },
+ {
+  "id": "g12",
+  "ratio": 1.0,
+  "want": "The next morning, it was in The New York Times.",
+  "got": "The next morning, it was in the New York Times."
+ },
+ {
+  "id": "g13",
+  "ratio": 1.0,
+  "want": "At first, people in Hershey called it a family quarrel. Then the company's president said there would be no talks until the strikers came out. And they stayed in.",
+  "got": "At first, people in Hershey called it a family quarrel.  Then the company's president said there would be no talks until the strikers came out, and  they stayed in."
+ },
+ {
+  "id": "k01",
+  "ratio": 0.4,
+  "want": "Derry Township, April nineteen thirty-seven.",
+  "got": "Dairy Township, April 1937"
+ },
+ {
+  "id": "k02",
+  "ratio": 1.0,
+  "want": "Remember why the factory was here. Milk.",
+  "got": "Remember why the factory was here?  Milk!"
+ },
+ {
+  "id": "k03",
+  "ratio": 0.921,
+  "want": "Every day, the dairy farms around Hershey sent their milk to the factory. Eight hundred thousand pounds of it. Enough, one historian worked out, to supply a city of a million people.",
+  "got": "Every day, the dairy farms around Hershey sent their milk to the factory.  800,000 pounds of it.  Enough, one historian worked out, to supply a city of a million people."
+ },
+ {
+  "id": "k04",
+  "ratio": 0.974,
+  "want": "With the machines stopped, the milk had nowhere to go. And milk doesn't wait. The farmers had cows to milk twice a day, every day, and a check from Hershey was how most of them paid their bills.",
+  "got": "With the machine stopped, the milk had nowhere to go, and milk doesn't wait.  The farmers had cows to milk twice a day, every day, and a check from Hershey was how most  of them paid their bills."
+ },
+ {
+  "id": "k05",
+  "ratio": 1.0,
+  "want": "On the fourth day, the farmers went to talk to the strikers. They made a deal. The strikers would run the factory's creamery, so the milk could be processed.",
+  "got": "On the fourth day, the farmers went to talk to the strikers.  They made a deal.  The strikers would run the factory's creamery,  so the milk could be processed."
+ },
+ {
+  "id": "k06",
+  "ratio": 1.0,
+  "want": "The next day, the Hershey milk trucks didn't come to pick it up.",
+  "got": "The next day, the Hershey Milk Trucks didn't come to pick it up."
+ },
+ {
+  "id": "k07",
+  "ratio": 0.984,
+  "want": "On the evening of the sixth of April, thousands of farmers and loyal workers gathered to stand up for the company. One account puts that rally inside the new Hershey Arena, the building Milton Hershey had put up so that men would keep their jobs. Another has them marching through Palmyra. Either way, the crowd was there for the company, and against the strike.",
+  "got": "On the evening of the 6th of April, thousands of farmers and loyal workers gathered to stand up for the company.  One account puts that rally inside the new Hershey Arena, the building Milton Hershey had put up so that men would keep their jobs.  Another has them marching through Palmyra. Either way, the crowd was there for the company and against the strike."
+ },
+ {
+  "id": "k08",
+  "ratio": 1.0,
+  "want": "The next morning, the seventh, more than three thousand people were outside the factory by eleven o'clock. They gave the strikers an ultimatum. Come out by one, or be thrown out.",
+  "got": "The next morning, the seventh, more than three thousand people were outside the factory by  eleven o'clock.  They gave the strikers an ultimatum, come out by one, or be thrown out."
+ },
+ {
+  "id": "k09",
+  "ratio": 1.0,
+  "want": "Inside, the union's leaders had already agreed to give up. They asked the company's president to come out and calm the crowd.",
+  "got": "Inside, the Union's leaders had already agreed to give up.  They asked the company's president to come out and calm the crowd."
+ },
+ {
+  "id": "k10",
+  "ratio": 1.0,
+  "want": "He didn't come in time.",
+  "got": "He didn't come in time"
+ },
+ {
+  "id": "k11",
+  "ratio": 1.0,
+  "want": "The crowd went in. Farmers and loyal workers, with clubs, baseball bats and hammers. The strikers were outnumbered four to one.",
+  "got": "The crowd went in, farmers and loyal workers with clubs, baseball bats and hammers.  The strikers were outnumbered four to one."
+ },
+ {
+  "id": "k12",
+  "ratio": 0.979,
+  "want": "They were beaten in the halls and on the stairs, and driven out through a line of men on Chocolate Avenue. The union's leaders were beaten badly. One organiser was hit with a baseball bat. Another lost several teeth. Stones were thrown at them as they left.",
+  "got": "They were beaten in the halls and on the stairs, and driven out through a line of men on Chocolate  Avenue.  The Union's leaders were beaten badly.  One organizer was hit with a baseball bat.  Another lost several teeth.  Stones were thrown at them as they left."
+ },
+ {
+  "id": "k13",
+  "ratio": 0.945,
+  "want": "How many were hurt depends on which paper you read. Some counted about twenty-five badly beaten. Others said far more. What's certain is that dozens were hurt.",
+  "got": "How many were hurt?  Depends on which paper you read.  Some counted about 25 badly beaten.  Others said far more.  What's certain is that dozens were hurt."
+ },
+ {
+  "id": "k14",
+  "ratio": 0.933,
+  "want": "Nobody was killed. The sit-down was over in an afternoon. The machines started again.",
+  "got": "Nobody was killed. The sit-down was over in an afternoon. The machine started again."
+ },
+ {
+  "id": "k15",
+  "ratio": 0.972,
+  "want": "It's worth saying what each side was afraid of. The strikers feared losing work they couldn't live without. The farmers feared losing the only buyer for their milk. And Milton Hershey, who had given away his fortune, and kept six hundred men building through the Depression, felt his own town had turned on him.",
+  "got": "It's worth saying what each side was afraid of.  The strikers feared losing work they couldn't live without.  The farmers feared losing the only buyer for their milk.  And Milton Hershey, who had given away his fortune  and kept 600 men building through the Depression,  felt his own town had turned on him."
+ },
+ {
+  "id": "k16",
+  "ratio": 1.0,
+  "want": "In the end, it wasn't the boss who broke the strike. It was the town.",
+  "got": "In the end, it wasn't the boss who broke the strike, it was the town."
+ },
+ {
+  "id": "m01",
+  "ratio": 0.333,
+  "want": "Hershey, nineteen thirty-nine.",
+  "got": "Hershey 1939"
+ },
+ {
+  "id": "m02",
+  "ratio": 1.0,
+  "want": "But the union didn't go away.",
+  "got": "But the union didn't go away."
+ },
+ {
+  "id": "m03",
+  "ratio": 1.0,
+  "want": "After the strike, the government's new labor board ordered a vote. The winner was a union of loyal workers, set up close to the company. The board threw that result out, and ordered a second vote.",
+  "got": "After the strike, the government's new labor board ordered a vote.  The winner was a union of loyal workers, set up close to the company.  The board threw that result out and ordered a second vote."
+ },
+ {
+  "id": "m04",
+  "ratio": 0.831,
+  "want": "This time the workers chose a real union, the Bakery and Confectionery Workers. On the thirty-first of March, nineteen thirty-nine, almost two years after the farmers stormed the factory, the labor board made it official. Local four sixty-four.",
+  "got": "This time the workers chose a real union, the bakery and confectionary workers.  On the 31st of March 1939, almost two years after the farmers stormed the factory, the  labor board made it official.  Local 464."
+ },
+ {
+  "id": "m05",
+  "ratio": 1.0,
+  "want": "The first contract brought paid vacations, better overtime pay, and a fair way to settle complaints. The things the sit-down had been about, won with a vote instead.",
+  "got": "The first contract brought paid vacations, better overtime pay, and a fair way to settle complaints.  The things the sit-down had been about won with a vote instead."
+ },
+ {
+  "id": "m06",
+  "ratio": 0.944,
+  "want": "That same year, nineteen thirty-seven, the Army had come to Hershey with a strange order. A chocolate bar that would survive the heat, and taste only a little better than a boiled potato. That's Wednesday's story.",
+  "got": "That same year, 1937, the Army had come to Hershey with a strange order.  A chocolate bar that would survive the heat and taste only a little better than a boiled  potato.  That's Wednesday's story."
+ },
+ {
+  "id": "m07",
+  "ratio": 0.743,
+  "want": "Milton Hershey died on the thirteenth of October, nineteen forty-five, in his own town. He was eighty-eight.",
+  "got": "Milton Hershey died on the 13th of October 1945 in his own town. He was 88."
+ },
+ {
+  "id": "m08",
+  "ratio": 0.955,
+  "want": "He left almost nothing of his own. He'd already given it away. The company, and the town's future, belonged to the trust.",
+  "got": "He left almost nothing of his own.  He'd already given it away.  The company and the town's future belong to the trust."
+ },
+ {
+  "id": "n01",
+  "ratio": 0.286,
+  "want": "Hershey, two thousand and two.",
+  "got": "Hershey 2002"
+ },
+ {
+  "id": "n02",
+  "ratio": 0.938,
+  "want": "Fifty-seven years later, the trust was still in charge. The orphan school had grown into the Milton Hershey School, for boys and girls from poor families. And the trust still controlled the company, with about three-quarters of the votes.",
+  "got": "57 years later, the trust was still in charge.  The orphan school had grown into the Milton Hershey School for boys and girls from poor  families and the trust still controlled the company with about three quarters of the vote."
+ },
+ {
+  "id": "n03",
+  "ratio": 0.935,
+  "want": "In two thousand and two, the trustees decided that was too risky. Most of the school's money was in one company's stock. If chocolate had a bad decade, the school would too. So, they said, the answer was to sell.",
+  "got": "In 2002, the trustees decided that was too risky.  Most of the school's money was in one company's stock.  If chocolate had a bad decade, the school would too.  So, they said, the answer was to sell."
+ },
+ {
+  "id": "n04",
+  "ratio": 0.939,
+  "want": "On the twenty-fifth of July, they announced it. The Hershey company was for sale. In one day, the stock went up by a quarter.",
+  "got": "On the 25th of July, they announced it.  The Hershey Company was for sale.  In one day, the stock went up by a quarter."
+ },
+ {
+  "id": "n05",
+  "ratio": 1.0,
+  "want": "In the town, people heard what that could mean. A new owner from somewhere else. Headquarters moved away. The factory on Chocolate Avenue, closed for a cheaper one. They'd seen it happen to other towns.",
+  "got": "In the town, people heard what that could mean.  A new owner from somewhere else.  Headquarters moved away.  The factory on Chocolate Avenue closed for a cheaper one.  They'd seen it happen to other towns."
+ },
+ {
+  "id": "n06",
+  "ratio": 1.0,
+  "want": "So they fought. Within days, hundreds of people turned out for a rally. Workers, retirees, shop owners, graduates of the school. They wore buttons and carried signs that said the company was not for sale.",
+  "got": "So they fought. Within days, hundreds of people turned out for a rally. Workers, retirees, shop owners, graduates of the school.  They wore buttons and carried signs that said the company was not for sale."
+ },
+ {
+  "id": "n07",
+  "ratio": 0.947,
+  "want": "The union's leader was a man named Bruce Hummel. He'd grown up in the Milton Hershey School himself. Now he stood up for the factory workers, the grandchildren of the men who'd been carried out in nineteen thirty-seven.",
+  "got": "The Union's leader was a man named Bruce Hummel.  He'd grown up in the Milton Hershey School himself.  Now he stood up for the factory workers,  the grandchildren of the men who'd been carried out in 1937."
+ },
+ {
+  "id": "n08",
+  "ratio": 1.0,
+  "want": "He told the crowd: This is wrong, and this is not how you treat people.",
+  "got": "He told the crowd, this is wrong, and this is not how you treat people."
+ },
+ {
+  "id": "n09",
+  "ratio": 1.0,
+  "want": "This time, the union and the loyal town were on the same side. Not against the company, but for it.",
+  "got": "This time the Union and the Loyal Town were on the same side, not against the company, but for it."
+ },
+ {
+  "id": "n10",
+  "ratio": 1.0,
+  "want": "Pennsylvania's attorney general, Mike Fisher, went to court to stop the sale. A county judge, Warren Morgan, gave him a temporary order, and wrote that the trustees had shown a capriciousness that is an abuse of their discretion.",
+  "got": "Pennsylvania's Attorney General Mike Fisher went to court to stop the sale.  A county judge, Warren Morgan, gave him a temporary order and wrote that the trustees had shown  a capriciousness that is an abuse of their discretion."
+ },
+ {
+  "id": "n11",
+  "ratio": 0.957,
+  "want": "The bids came in anyway. The best one came from the chewing gum maker Wrigley, of Chicago. Twelve and a half billion dollars.",
+  "got": "The bids came in anyway.  The best one came from the chewing gum maker,  Wrigley of Chicago.  12 and a half billion dollars."
+ },
+ {
+  "id": "n12",
+  "ratio": 0.764,
+  "want": "On the night of the seventeenth of September, two thousand and two, the seventeen trustees met to decide. Ten voted to stop the sale. Seven voted to go ahead.",
+  "got": "On the night of the 17th of September, 2002, the 17 trustees met to decide.  10 voted to stop the sale.  7 voted to go ahead."
+ },
+ {
+  "id": "n13",
+  "ratio": 0.938,
+  "want": "Twelve and a half billion dollars, turned down. When the news reached Hershey, the town celebrated.",
+  "got": "12 and a half billion dollars turned down.  When the news reached Hershey, the town celebrated."
+ },
+ {
+  "id": "n14",
+  "ratio": 1.0,
+  "want": "Within two months, ten of the trustees had agreed to step down, and Pennsylvania changed its law, so that a charity could not sell a company like this one without the courts weighing what it would do to the town.",
+  "got": "Within two months, ten of the trustees had agreed to step down, and Pennsylvania changed  its law so that a charity could not sell a company like this one without the courts weighing  what it would do to the town."
+ },
+ {
+  "id": "n15",
+  "ratio": 1.0,
+  "want": "Sixty-five years apart, the same town had fought twice. Once against a strike. Once against a sale. Both times, for the company it couldn't imagine living without.",
+  "got": "Sixty-five years apart, the same town had fought twice.  Once against a strike, once against a sale.  Both times, for the company it couldn't imagine living without."
+ },
+ {
+  "id": "p01",
+  "ratio": 0.571,
+  "want": "West Hershey, twenty twelve.",
+  "got": "West Hershey 2012"
+ },
+ {
+  "id": "p02",
+  "ratio": 0.906,
+  "want": "Saving the company didn't save everything. In two thousand and seven, it announced a new plant, a mile or so west of town, faster and cheaper to run.",
+  "got": "Saving the company didn't save everything.  In 2007, it announced a new plant, a mile or so west of town, faster and cheaper to run."
+ },
+ {
+  "id": "p03",
+  "ratio": 0.8,
+  "want": "In twenty twelve, the work moved there, and the old factory on Chocolate Avenue closed, a hundred and seven years after it opened. About five hundred jobs went with it.",
+  "got": "In 2012, the work moved there and the old factory on Chocolate Avenue closed 107 years  after it opened.  About 500 jobs went with it."
+ },
+ {
+  "id": "p04",
+  "ratio": 1.0,
+  "want": "Most of the old factory came down. The buildings where the strikers had sat, and where the crowd broke in, were cleared away. Some of the rest became offices.",
+  "got": "Most of the old factory came down.  The buildings where the strikers had sat and where the crowd broke in were cleared away.  Some of the rest became offices."
+ },
+ {
+  "id": "p05",
+  "ratio": 0.958,
+  "want": "But one thing was kept. The two smokestacks, with HERSHEY COCOA spelled down their sides in white letters. They're still there, over Chocolate Avenue.",
+  "got": "But one thing was kept. The two smokestacks, with Hershey Coco spelled down their sides in white letters.  They're still there, over Chocolate Avenue."
+ },
+ {
+  "id": "r01",
+  "ratio": 1.0,
+  "want": "Hershey, today.",
+  "got": "Hershey today."
+ },
+ {
+  "id": "r02",
+  "ratio": 0.727,
+  "want": "The twenty twenty census counted thirteen thousand, eight hundred and fifty-eight people in Hershey. It was never a city. It never needed to be.",
+  "got": "The 2020 census counted 13,858 people in Hershey.  It was never a city.  It never needed to be."
+ },
+ {
+  "id": "r03",
+  "ratio": 0.936,
+  "want": "The company is still here, and still making chocolate. And the trust still controls it, just as Milton Hershey left it in nineteen eighteen.",
+  "got": "The company is still here and still making chocolate, and the trust still controls it,  just as Milton Hershey left it in 1918."
+ },
+ {
+  "id": "r04",
+  "ratio": 0.873,
+  "want": "That trust is now worth more than twenty billion dollars. It pays for about two thousand two hundred children at the Milton Hershey School, free of charge, from the youngest grades to the end of high school.",
+  "got": "That trust is now worth more than $20 billion.  It pays for about 2,200 children at the Milton Hershey School,  free of charge from the youngest grades  to the end of high school."
+ },
+ {
+  "id": "r05",
+  "ratio": 1.0,
+  "want": "Not everyone thinks it spends enough of that money on the children. Some former students have sued over how they were treated. Others say the school saved their lives. Both are true for someone.",
+  "got": "Not everyone thinks it spends enough of that money on the children.  Some former students have sued over how they were treated.  Others say the school saved their lives.  Both are true for someone."
+ },
+ {
+  "id": "r06",
+  "ratio": 0.845,
+  "want": "In nineteen sixty-three, the streetlights on Chocolate Avenue were changed to the shape of a Kiss. Some wrapped in foil, some unwrapped. People here call them Hinkle's Twinkles, after the company president who wanted them.",
+  "got": "In 1963, the street lights on Chocolate Avenue were changed to the shape of a kiss.  Some wrapped in foil, some unwrapped.  People here called them Hinkles Twinkles, after the company president who wanted them."
+ },
+ {
+  "id": "r07",
+  "ratio": 1.0,
+  "want": "And on a warm day, the air on Chocolate Avenue still smells of chocolate.",
+  "got": "And on a warm day, the air on Chocolate Avenue still smells of chocolate."
+ },
+ {
+  "id": "s01",
+  "ratio": 0.769,
+  "want": "In nineteen thirty-seven, a town fought for its company. In two thousand and two, it fought for it again, and won.",
+  "got": "In 1937, a town fought for its company.  In 2002, it fought for it again and won."
+ },
+ {
+  "id": "s02",
+  "ratio": 1.0,
+  "want": "Not every town got that chance. In South Bend, Indiana, the company left. And what happened to its workers' pensions changed the law for millions of Americans.",
+  "got": "Not every town got that chance.  In South Bend, Indiana, the company left.  And what happened to its workers' pensions  changed the law for millions of Americans."
+ },
+ {
+  "id": "s03",
+  "ratio": 0.727,
+  "want": "That's next Sunday on Mill Town.",
+  "got": "That's next Sunday on Milltown."
+ },
+ {
+  "id": "s04",
+  "ratio": 0.913,
+  "want": "This season, the towns that fought back. All the way to the summer of eighteen seventy-seven, when a whole country stopped the trains.",
+  "got": "This season, the towns that fought back, all the way to the summer of 1877, when a whole  country stopped the trains."
+ }
+]
