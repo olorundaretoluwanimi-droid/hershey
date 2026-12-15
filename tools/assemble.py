@@ -9,6 +9,6 @@ a = """const SCN = { aer: sAer, hero: sHero, pair: sPair, clip: sClip, thennow: 
 assert a in tail
 tail = tail.replace(a, """const SCN = { hero: sHero, pair: sPair, thennow: sThenNow, card: sCard, wall: sWall, page: sPage, title: sTitle, end: sEnd, type: sType,
   tablet: sTablet, avenue: sAvenue, journey: sJourney, milk: sMilk, shares: sShares, roof: sRoof, hanky: sHanky, crowd: sCrowd, head: sHead,
-  build: sBuild, vote: sVote, bid: sBid, next: sNextS2, yearcard: sYear };""")
+  build: sBuild, vote: sVote, bid: sBid, next: sNextS2, yearcard: sYear, send: sSeasonEnd };""")
 tail = tail.replace("nx.type === 'sign'", "nx.type === 'tablet'")
 open('index.html', 'w', encoding='utf-8').write(head + ep + '\n' + tail); print('index.html assembled')

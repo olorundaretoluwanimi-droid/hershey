@@ -1,15 +1,15 @@
 {
 "v01": {
-"d": 4.679,
+"d": 4.36,
 "words": [
 [
-"a",
+"A",
 0.0,
-0.2
+0.22
 ],
 [
 "perfect",
-0.2,
+0.22,
 0.62
 ],
 [
@@ -50,22 +50,22 @@
 [
 "clubs.",
 3.62,
-4.04
+4.02
 ]
 ],
-"got": "a perfect town until its own neighbors came with clubs."
+"got": "A perfect town until its own neighbors came with clubs."
 },
 "v02": {
-"d": 2.513,
+"d": 2.4,
 "words": [
 [
 "The",
 0.0,
-0.18
+0.16
 ],
 [
 "Day",
-0.18,
+0.16,
 0.42
 ],
 [
@@ -87,21 +87,21 @@
 "got": "The Day the Pensions Disappeared"
 },
 "v03": {
-"d": 3.401,
+"d": 2.88,
 "words": [
 [
-"The",
+"the",
 0.0,
 0.26
 ],
 [
 "strike",
 0.26,
-0.76
+0.78
 ],
 [
 "that",
-0.76,
+0.78,
 1.38
 ],
 [
@@ -117,22 +117,22 @@
 [
 "trains.",
 2.14,
-2.56
+2.5
 ]
 ],
-"got": "The strike that stopped the trains."
+"got": "the strike that stopped the trains."
 },
 "v04": {
-"d": 3.623,
+"d": 3.42,
 "words": [
 [
 "Season",
 0.0,
-0.44
+0.46
 ],
 [
 "2",
-0.44,
+0.46,
 0.96
 ],
 [
@@ -158,13 +158,13 @@
 [
 "Back",
 2.74,
-3.14
+3.1
 ]
 ],
 "got": "Season 2 The Towns That Fought Back"
 },
 "v05": {
-"d": 6.682,
+"d": 6.38,
 "words": [
 [
 "all",
@@ -208,7 +208,7 @@
 ],
 [
 "when",
-3.74,
+3.72,
 3.96
 ],
 [
@@ -234,18 +234,18 @@
 [
 "the",
 5.46,
-5.74
+5.76
 ],
 [
 "trains.",
-5.74,
-6.08
+5.76,
+6.06
 ]
 ],
 "got": "all the way to the summer of 1877, when a whole country stopped the trains."
 },
 "v06": {
-"d": 5.046,
+"d": 4.88,
 "words": [
 [
 "Miltown",
@@ -264,7 +264,7 @@
 ],
 [
 "Sunday",
-2.42,
+2.4,
 2.7
 ],
 [

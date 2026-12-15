@@ -1,0 +1,26 @@
+{
+"v01": {
+"silenced": 0.0,
+"tail_cut": 0.32
+},
+"v02": {
+"silenced": 0.0,
+"tail_cut": 0.11
+},
+"v03": {
+"silenced": 0.0,
+"tail_cut": 0.52
+},
+"v04": {
+"silenced": 0.0,
+"tail_cut": 0.2
+},
+"v05": {
+"silenced": 0.0,
+"tail_cut": 0.3
+},
+"v06": {
+"silenced": 0.1,
+"tail_cut": 0.17
+}
+}

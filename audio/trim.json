@@ -1,0 +1,514 @@
+{
+"a01": {
+"silenced": 0.0,
+"tail_cut": 0.0
+},
+"a02": {
+"silenced": 0.14,
+"tail_cut": 0.0
+},
+"a03": {
+"silenced": 0.85,
+"tail_cut": 0.13
+},
+"a04": {
+"silenced": 0.58,
+"tail_cut": 0.08
+},
+"a05": {
+"silenced": 0.66,
+"tail_cut": 0.0
+},
+"a06": {
+"silenced": 0.0,
+"tail_cut": 0.22
+},
+"a07": {
+"silenced": 0.73,
+"tail_cut": 0.05
+},
+"a08": {
+"silenced": 0.26,
+"tail_cut": 0.4
+},
+"a09": {
+"silenced": 0.47,
+"tail_cut": 0.15
+},
+"a10": {
+"silenced": 0.09,
+"tail_cut": 0.0
+},
+"a11": {
+"silenced": 0.09,
+"tail_cut": 0.01
+},
+"b01": {
+"silenced": 0.0,
+"tail_cut": 0.02
+},
+"b02": {
+"silenced": 0.12,
+"tail_cut": 0.0
+},
+"b03": {
+"silenced": 0.83,
+"tail_cut": 0.02
+},
+"b04": {
+"silenced": 0.33,
+"tail_cut": 0.03
+},
+"b05": {
+"silenced": 0.59,
+"tail_cut": 0.34
+},
+"b06": {
+"silenced": 0.19,
+"tail_cut": 0.01
+},
+"b07": {
+"silenced": 0.0,
+"tail_cut": 0.0
+},
+"c01": {
+"silenced": 0.0,
+"tail_cut": 0.17
+},
+"c02": {
+"silenced": 0.62,
+"tail_cut": 0.02
+},
+"c03": {
+"silenced": 0.46,
+"tail_cut": 0.01
+},
+"c04": {
+"silenced": 0.0,
+"tail_cut": 0.2
+},
+"c05": {
+"silenced": 1.05,
+"tail_cut": 0.01
+},
+"c06": {
+"silenced": 0.91,
+"tail_cut": 0.0
+},
+"c07": {
+"silenced": 0.25,
+"tail_cut": 0.0
+},
+"c08": {
+"silenced": 0.43,
+"tail_cut": 0.26
+},
+"d01": {
+"silenced": 0.0,
+"tail_cut": 0.38
+},
+"d02": {
+"silenced": 0.36,
+"tail_cut": 0.21
+},
+"d03": {
+"silenced": 0.5,
+"tail_cut": 0.0
+},
+"d04": {
+"silenced": 0.82,
+"tail_cut": 0.01
+},
+"d05": {
+"silenced": 0.38,
+"tail_cut": 0.02
+},
+"d06": {
+"silenced": 0.0,
+"tail_cut": 0.1
+},
+"d07": {
+"silenced": 0.66,
+"tail_cut": 0.0
+},
+"d08": {
+"silenced": 0.74,
+"tail_cut": 0.0
+},
+"d09": {
+"silenced": 0.1,
+"tail_cut": 0.09
+},
+"d10": {
+"silenced": 0.55,
+"tail_cut": 0.0
+},
+"d11": {
+"silenced": 0.75,
+"tail_cut": 0.01
+},
+"e01": {
+"silenced": 0.0,
+"tail_cut": 0.33
+},
+"e02": {
+"silenced": 0.18,
+"tail_cut": 0.03
+},
+"e03": {
+"silenced": 0.2,
+"tail_cut": 0.0
+},
+"e04": {
+"silenced": 0.35,
+"tail_cut": 0.17
+},
+"e05": {
+"silenced": 0.2,
+"tail_cut": 0.0
+},
+"e06": {
+"silenced": 0.55,
+"tail_cut": 0.35
+},
+"f01": {
+"silenced": 0.0,
+"tail_cut": 0.23
+},
+"f02": {
+"silenced": 0.81,
+"tail_cut": 0.0
+},
+"f03": {
+"silenced": 0.41,
+"tail_cut": 0.0
+},
+"f04": {
+"silenced": 0.0,
+"tail_cut": 0.26
+},
+"f05": {
+"silenced": 0.39,
+"tail_cut": 0.0
+},
+"f06": {
+"silenced": 0.73,
+"tail_cut": 0.0
+},
+"f07": {
+"silenced": 0.62,
+"tail_cut": 0.0
+},
+"f08": {
+"silenced": 0.0,
+"tail_cut": 0.0
+},
+"f09": {
+"silenced": 0.11,
+"tail_cut": 0.0
+},
+"f10": {
+"silenced": 0.71,
+"tail_cut": 0.3
+},
+"g01": {
+"silenced": 0.0,
+"tail_cut": 0.33
+},
+"g02": {
+"silenced": 0.48,
+"tail_cut": 0.23
+},
+"g03": {
+"silenced": 0.18,
+"tail_cut": 0.22
+},
+"g04": {
+"silenced": 0.71,
+"tail_cut": 0.0
+},
+"g05": {
+"silenced": 0.99,
+"tail_cut": 0.38
+},
+"g06": {
+"silenced": 0.47,
+"tail_cut": 0.0
+},
+"g07": {
+"silenced": 0.17,
+"tail_cut": 0.0
+},
+"g08": {
+"silenced": 0.23,
+"tail_cut": 0.16
+},
+"g09": {
+"silenced": 0.23,
+"tail_cut": 0.21
+},
+"g10": {
+"silenced": 0.25,
+"tail_cut": 0.02
+},
+"g11": {
+"silenced": 0.81,
+"tail_cut": 0.0
+},
+"g12": {
+"silenced": 0.0,
+"tail_cut": 0.23
+},
+"g13": {
+"silenced": 0.27,
+"tail_cut": 0.01
+},
+"h01": {
+"silenced": 0.0,
+"tail_cut": 0.18
+},
+"h02": {
+"silenced": 0.46,
+"tail_cut": 0.0
+},
+"h03": {
+"silenced": 0.43,
+"tail_cut": 0.0
+},
+"h04": {
+"silenced": 0.0,
+"tail_cut": 0.13
+},
+"h05": {
+"silenced": 0.09,
+"tail_cut": 0.36
+},
+"h06": {
+"silenced": 0.0,
+"tail_cut": 0.25
+},
+"h07": {
+"silenced": 0.1,
+"tail_cut": 0.1
+},
+"k01": {
+"silenced": 0.16,
+"tail_cut": 0.17
+},
+"k02": {
+"silenced": 0.12,
+"tail_cut": 0.01
+},
+"k03": {
+"silenced": 0.64,
+"tail_cut": 0.0
+},
+"k04": {
+"silenced": 0.34,
+"tail_cut": 0.13
+},
+"k05": {
+"silenced": 0.25,
+"tail_cut": 0.17
+},
+"k06": {
+"silenced": 0.19,
+"tail_cut": 0.21
+},
+"k07": {
+"silenced": 0.7,
+"tail_cut": 0.0
+},
+"k08": {
+"silenced": 0.18,
+"tail_cut": 0.0
+},
+"k09": {
+"silenced": 0.0,
+"tail_cut": 0.2
+},
+"k10": {
+"silenced": 0.0,
+"tail_cut": 0.06
+},
+"k11": {
+"silenced": 0.42,
+"tail_cut": 0.0
+},
+"k12": {
+"silenced": 0.8,
+"tail_cut": 0.0
+},
+"k13": {
+"silenced": 0.82,
+"tail_cut": 0.0
+},
+"k14": {
+"silenced": 0.32,
+"tail_cut": 0.0
+},
+"k15": {
+"silenced": 0.31,
+"tail_cut": 0.15
+},
+"k16": {
+"silenced": 0.0,
+"tail_cut": 0.26
+},
+"m01": {
+"silenced": 0.0,
+"tail_cut": 0.36
+},
+"m02": {
+"silenced": 0.0,
+"tail_cut": 0.0
+},
+"m03": {
+"silenced": 0.14,
+"tail_cut": 0.05
+},
+"m04": {
+"silenced": 0.61,
+"tail_cut": 0.18
+},
+"m05": {
+"silenced": 0.29,
+"tail_cut": 0.0
+},
+"m06": {
+"silenced": 0.32,
+"tail_cut": 0.01
+},
+"m07": {
+"silenced": 0.0,
+"tail_cut": 0.27
+},
+"m08": {
+"silenced": 0.61,
+"tail_cut": 0.0
+},
+"n01": {
+"silenced": 0.0,
+"tail_cut": 0.34
+},
+"n02": {
+"silenced": 0.41,
+"tail_cut": 0.01
+},
+"n03": {
+"silenced": 1.04,
+"tail_cut": 0.0
+},
+"n04": {
+"silenced": 0.27,
+"tail_cut": 0.02
+},
+"n05": {
+"silenced": 0.61,
+"tail_cut": 0.06
+},
+"n06": {
+"silenced": 0.1,
+"tail_cut": 0.0
+},
+"n07": {
+"silenced": 0.57,
+"tail_cut": 0.25
+},
+"n08": {
+"silenced": 0.0,
+"tail_cut": 0.21
+},
+"n09": {
+"silenced": 0.0,
+"tail_cut": 0.0
+},
+"n10": {
+"silenced": 0.13,
+"tail_cut": 0.17
+},
+"n11": {
+"silenced": 0.0,
+"tail_cut": 0.13
+},
+"n12": {
+"silenced": 0.09,
+"tail_cut": 0.0
+},
+"n13": {
+"silenced": 0.32,
+"tail_cut": 0.23
+},
+"n14": {
+"silenced": 0.1,
+"tail_cut": 0.0
+},
+"n15": {
+"silenced": 0.17,
+"tail_cut": 0.01
+},
+"p01": {
+"silenced": 0.0,
+"tail_cut": 0.17
+},
+"p02": {
+"silenced": 0.26,
+"tail_cut": 0.18
+},
+"p03": {
+"silenced": 0.2,
+"tail_cut": 0.0
+},
+"p04": {
+"silenced": 0.44,
+"tail_cut": 0.1
+},
+"p05": {
+"silenced": 0.6,
+"tail_cut": 0.0
+},
+"r01": {
+"silenced": 0.0,
+"tail_cut": 0.19
+},
+"r02": {
+"silenced": 0.1,
+"tail_cut": 0.31
+},
+"r03": {
+"silenced": 0.16,
+"tail_cut": 0.28
+},
+"r04": {
+"silenced": 0.23,
+"tail_cut": 0.0
+},
+"r05": {
+"silenced": 0.68,
+"tail_cut": 0.0
+},
+"r06": {
+"silenced": 0.38,
+"tail_cut": 0.0
+},
+"r07": {
+"silenced": 0.12,
+"tail_cut": 0.27
+},
+"s01": {
+"silenced": 0.33,
+"tail_cut": 0.0
+},
+"s02": {
+"silenced": 0.43,
+"tail_cut": 0.09
+},
+"s03": {
+"silenced": 0.0,
+"tail_cut": 0.11
+},
+"s04": {
+"silenced": 0.38,
+"tail_cut": 0.13
+}
+}

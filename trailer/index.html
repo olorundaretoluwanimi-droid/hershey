@@ -895,13 +895,10 @@ function s2stamp(year) { if (S2C[year]) return S2C[year]; const fs = 230, c = mk
 function sS2T(t, s) {   // the Season 2 title card, 10 s
   const l = t - s.t0, INK = '#161514', PAPER = '#F2EDE3', RED = '#D63C34', ease = k => k * k * (3 - 2 * k);
   x.fillStyle = INK; x.fillRect(0, 0, W, H);
-  const out = 1 - ease(seg(l, 8.8, 10)), z = 1 + .035 * seg(l, 0, 10), ST = s2stamp(String(s.year || 1877));
+  const out = 1 - ease(seg(l, 8.8, 10)), z = 1 + .035 * seg(l, 0, 10);
   x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
-  const ks = seg(l, .8, .94);
-  if (ks > 0) { const up = ease(seg(l, 2.2, 3.0)), sc = (1.5 - .5 * eo(ks)) * (1 - .12 * up), sh = l > .94 && l < 1.25 ? (1 - (l - .94) / .31) * 6 : 0;
-    x.save(); x.globalAlpha = ks * (1 - up) * out; x.translate(W / 2 + sh * Math.sin(l * 90), 540 - 60 * up + sh * Math.cos(l * 77)); x.rotate(-3 * Math.PI / 180); x.scale(sc, sc); x.drawImage(ST, -ST.width / 2, -ST.height / 2); x.restore(); }
-  if (LOGO2) { const LH = 400, lw = LH * LOGO2.width / LOGO2.height, kl = ease(seg(l, 2.8, 3.6)) * out; if (kl > 0) { x.globalAlpha = kl; x.drawImage(LOGO2, (W - lw) / 2, 150 + (1 - kl) * 14, lw, LH); } }
-  const k1 = ease(seg(l, 4.8, 5.4)) * out, k2 = ease(seg(l, 5.9, 6.6)) * out, kr = ease(seg(l, 5.2, 6.0)) * out;
+  if (LOGO2) { const LH = 400, lw = LH * LOGO2.width / LOGO2.height, kl = ease(seg(l, .6, 1.4)) * out; if (kl > 0) { x.globalAlpha = kl; x.drawImage(LOGO2, (W - lw) / 2, 150 + (1 - kl) * 14, lw, LH); } }
+  const k1 = ease(seg(l, 2.6, 3.2)) * out, k2 = ease(seg(l, 3.7, 4.4)) * out, kr = ease(seg(l, 3.0, 3.8)) * out;
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   if (k1 > 0) { x.globalAlpha = k1; x.fillStyle = PAPER; x.font = '600 40px Mono'; x.letterSpacing = '12px'; x.fillText('SEASON 2', W / 2 + 6, 668); x.letterSpacing = '0px'; }
   if (kr > 0) { x.globalAlpha = kr; x.fillStyle = RED; const rw = 220 * kr; x.fillRect(W / 2 - rw / 2, 708, rw, 5); }
@@ -912,7 +909,7 @@ function sS2T(t, s) {   // the Season 2 title card, 10 s
 }
 function sStampYear(t, s) {   // a year stamped on a picture (or on black), quick, for the montage
   const l = t - s.t0; if (s.img && IM[s.img]) { cover(IM[s.img], -10, -10, W + 20, H + 20, { z: lerp(1.02, 1.1, LK(t, s)), grade: s.grade || 'b', fx: s.fx, fy: s.fy }); shade(0, 0, W, H, s.dim ?? .42); } else ground();
-  stamp(String(s.y), 960, s.sub ? 500 : 540, t, s.t0 + (s.at ?? .15), { s: s.size || 220, rot: -4, seed: s.y % 9, id: 'ty' });
+  if (s.y) stamp(String(s.y), 960, s.sub ? 500 : 540, t, s.t0 + (s.at ?? .15), { s: s.size || 220, rot: -4, seed: s.y % 9, id: 'ty' });
   if (s.sub) txt(s.sub, 960, 700, { s: 36, f: 'Mono', w: 600, ls: 8, c: C.cream, al: 'center', a: seg(l, .6, 1.1), sh: 'rgba(0,0,0,.9)', id: 'tys' });
   if (s.place) txt(s.place, 960, 250, { s: 34, f: 'Mono', w: 600, ls: 8, c: C.cream, al: 'center', a: seg(l, .2, .6), sh: 'rgba(0,0,0,.9)', id: 'typ' });
   srcTag(s.tag, 60, 60, .8, 'tg');

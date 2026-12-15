@@ -14,6 +14,37 @@ QUIET = {'h03', 'h05', 'h07', 'a06', 'a11', 'b07', 'c08', 'd06', 'd11', 'e06', '
          'n08', 'n13', 'n15', 'p05', 'r05', 'r07', 's02', 's03'}
 
 def R(lid, f=0.0): return dict(L=lid, f=f)
+import re, difflib
+WDS = json.load(open(os.path.join(D, 'audio/words.json')))
+def ntok(s): return [w for w in re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('-', ' ').replace(',', '')).split() if w]
+def cap_times(lid, chunks, d):   # each caption from the moment its first word is said to just after its last word (faster-whisper word times)
+    wt, wtime = [], []
+    for w, a, b in WDS.get(lid, {}).get('words', []):
+        for k in ntok(w): wt.append(k); wtime.append((a, b))
+    ct, owner = [], []
+    for k, c in enumerate(chunks):
+        for x_ in ntok(c): ct.append(x_); owner.append(k)
+    tm = [None] * len(ct)
+    for bl in difflib.SequenceMatcher(None, ct, wt, autojunk=False).get_matching_blocks():
+        for j in range(bl.size): tm[bl.a + j] = wtime[bl.b + j]
+    se = []
+    for k in range(len(chunks)):
+        idx = [i for i, o in enumerate(owner) if o == k and tm[i]]
+        se.append([tm[idx[0]][0], tm[idx[-1]][1]] if idx else None)
+    n = len(chunks)
+    for k in range(n):   # a chunk with no matched word shares the gap between its neighbours
+        if se[k] is None:
+            a = se[k - 1][1] if k and se[k - 1] else 0.0; j = k
+            while j < n and se[j] is None: j += 1
+            b = se[j][0] if j < n else d; m = j - k
+            for q in range(m): se[k + q] = [a + (b - a) * q / m, a + (b - a) * (q + 1) / m]
+    out = []
+    for k in range(n):
+        a = max(0.0, se[k][0] - .05); b = se[k][1] + .35
+        if k + 1 < n: b = min(b, se[k + 1][0] - .07)
+        else: b = max(b, se[k][1] + .5)
+        out.append((a, max(b, a + .5), chunks[k]))
+    return out
 def I(k, **o): return dict(k=k, **o)
 def hero(img, tag, **k): return dict(type='hero', img=img, tag=tag, **k)
 def full(img, tag, **k): return dict(type='hero', img=img, tag=tag, box=[0, 0, 1920, 1080], noflash=k.pop('noflash', 0), **k)
@@ -38,6 +69,7 @@ T = {
  'c_kiss1': 'A KISS-SHAPED STREETLIGHT, HERSHEY · 2009 (PUBLIC DOMAIN)',
  'c_kiss2': 'A "WRAPPED" KISS STREETLIGHT, HERSHEY · 2009 (PUBLIC DOMAIN)',
  'c_kiss3': 'A KISS STREETLIGHT AND FLAG, HERSHEY · 2009 (PUBLIC DOMAIN)',
+ 'c_stadium': 'HERSHEY STADIUM, POOLS AND ARENA · POSTCARD, 1940s (PUBLIC DOMAIN)',
  'c_chocav': 'CHOCOLATE AND COCOA AVENUES, HERSHEY · 2009 (PUBLIC DOMAIN)',
  'c_welcome': 'WELCOME TO HERSHEY · 2009 (PUBLIC DOMAIN)',
  'c_hspc': 'HERSHEY HIGH SCHOOL, "HOME OF THE HERSHEY CHOCOLATE CO." · POSTCARD, c. 1910 (PUBLIC DOMAIN)',
@@ -82,7 +114,7 @@ PORT = lambda img, name, life: [I('portrait', img=img, x=0, y=0)] if 0 else []
 
 S = {
  # ── cold open ──
- 'h01': dict(type='avenue', lightAt=R('h01', .35)),
+ 'h01': F('c_kiss2', z=[1.0, 1.1], fx=.55, noflash=1),
  'h02': F('c_chocav', z=[1.0, 1.08]),
  'h03': H('c_mh1910', box=[660, 60, 600, 720], z=[1.0, 1.05], items=[TX('MILTON S. HERSHEY', 1300, 640, at=.6, s=36, f='Mono', w=600), TX('1857–1945', 1300, 684, at=.8, s=28, f='Mono', w=600, c='#E5512F')]),
  'h04': typ(['7 APRIL 1937', 'CHOCOLATE AVENUE'], redLine=0, s=110, img='c_town76', dim=.82, tag=T['c_town76']),
@@ -146,7 +178,7 @@ S = {
  'f06': dict(type='build', tag='THE GREAT BUILDING CAMPAIGN · PHOTOS: SEE CREDITS', b=[
      dict(y=1932, name='COMMUNITY BUILDING', img='c_community', at=R('f06', .04)), dict(y=1932.8, lbl='1933', name='HERSHEY THEATRE', img='c_theaceil', at=R('f06', .18)),
      dict(y=1933.4, lbl='1933', name='THE HOTEL HERSHEY', img='c_hotelhill', at=R('f06', .5)), dict(y=1936, name='THE ARENA', img='c_arena08', at=R('f06', .62)),
-     dict(y=1939, name='THE STADIUM', img=None, at=R('f06', .9))], items=[CT(600, 'MEN AT WORK, ABOUT', at=.6, x=960, y=200, s=90)]),
+     dict(y=1939, name='THE STADIUM', img='c_stadium', fx=.1, fy=.2, at=R('f06', .9))], items=[CT(600, 'MEN AT WORK, ABOUT', at=.6, x=960, y=200, s=90)]),
  'f07': F('c_hotelhill', z=[1.0, 1.08]),
  'f08': F('c_theatre', z=[1.0, 1.08]),
  'f09': typ(['HOURS CUT', 'BONUSES STOPPED'], redLine=None, s=120, img='c_factory76', dim=.84, tag=T['c_factory76']),
@@ -212,7 +244,7 @@ S = {
  'r03': F('c_towers', z=[1.0, 1.08]),
  'r04': F('c_highpoint', z=[1.04, 1.12], items=[ST('$20 BILLION+', at=.4, x=1520, y=200, s=70), CT(2200, 'CHILDREN AT THE SCHOOL, ABOUT', at=-.5, x=1440, y=820, s=100)]),
  'r05': F('c_schoolhouse', z=[1.0, 1.08]),
- 'r06': dict(type='avenue', lightAt=R('r06', .1), label='1963 · "HINKLE\'S TWINKLES"'),
+ 'r06': F('c_kiss3', z=[1.04, 1.14], fx=.5, items=[ST('1963', at=.3, x=1560, y=200, s=80), TX('"HINKLE\'S TWINKLES"', 1560, 300, at=-.5, s=40, f='Mono', w=600, al='center', c='#F1E7D3')]),
  'r07': F('c_kiss2', z=[1.0, 1.1]),
  # ── close ──
  's01': F('c_stacks12', z=[1.05, 1.15], items=[ST('1937', at=.2, x=520, y=220, s=80), ST('2002', at=-.45, x=520, y=860, s=80, seed=4)]),
@@ -258,12 +290,10 @@ for l in L:
         sc = copy.deepcopy(sh); sc['line'] = lid; sc['vd'] = d; sc['chip'] = CHIP.get(ch)
         add(sc, max(0.0, vt - .25))
     voice.append(dict(id=lid, t=round(vt, 3), d=d)); lineT[lid] = round(vt, 3)
-    tot = sum(len(s) for s in l['subs']); a = vt
-    for s in l['subs']:
-        b = a + d * len(s) / tot; subs.append(dict(t0=round(a, 3), t1=round(b, 3), text=s)); a = b
+    for a, b, s_ in cap_times(lid, l['subs'], d): subs.append(dict(t0=round(vt + a, 3), t1=round(vt + b, 3), text=s_))
     t = vt + d + (QGAP if lid in QUIET else GAP)
     if lid == 'h07': t += .4
-end = add(dict(type='end', img='c_kiss1', fx=.6), t + .8); DURT = round(t + .8 + END, 3)
+end = add(dict(type='send'), t + .8); DURT = round(t + .8 + END, 3)
 for a, b in zip(scenes, scenes[1:] + [None]): a['t1'] = b['t0'] if b else DURT
 scenes[0]['t0'] = 0.0
 def resolve(o):   # {L, f} → {T}: seconds of a moment inside a line

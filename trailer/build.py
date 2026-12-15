@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Mill Town Season 2 trailer, "The Towns That Fought Back" (1920×1080, about a minute) → trailer/film.json, trailer/mix.wav,
 trailer/index.html (the episode engine ../index.html + _trailer.js), trailer/assets. Run with the library Python.
-Plan (Hershey plan, "Season 2 trailer"): black and a stamped 1937 with a crowd; one line each for Hershey, Studebaker and Pullman;
+Plan (Hershey plan, "Season 2 trailer"), as changed by the user: a real 1937 photo with 1937 stamped on it (no drawn street, no noise); one line each for Hershey, Studebaker and Pullman;
 the later towns' years stamped one after another, ending on 1877; the Season 2 title card; SUNDAY 31 JANUARY.
-Sound: the Season 2 chord (D minor, low strings) building under a timpani pulse; the crowd under the opening; a low thump with every
-stamp; the title card's own sound (../title-s2/audio/s2_title.wav); nothing before the first stamp."""
+Sound: the Season 2 chord (D minor, low strings) building under a timpani pulse; a low thump with every
+stamp; the Mill Town whistle only under the title card (../title-s2/audio/s2_title.wav); nothing before the first stamp."""
 import json, os, sys, shutil, glob
 import numpy as np, soundfile as sf, soxr
 from scipy.ndimage import uniform_filter1d
@@ -14,7 +14,8 @@ from core.audio import sampler as S
 from core.audio.sfx import SR, add, hp, bp, noise, env_exp, thump, norm
 L = {l['id']: l for l in json.load(open(f'{D}/lines.json', encoding='utf-8'))}
 WD = json.load(open(f'{D}/words.json'))
-TAG = {'c_stude64': 'THE LAST SOUTH BEND-BUILT STUDEBAKER, 1964 LARK DAYTONA · PHOTO: ARTISTMAC (CC BY-SA 2.0)',
+TAG = {'c_arena37': 'OPENING NIGHT AT THE HERSHEY ARENA · 1937 (PUBLIC DOMAIN)', 'c_hspc': 'HERSHEY, "HOME OF THE HERSHEY CHOCOLATE CO." · POSTCARD, c. 1910 (PUBLIC DOMAIN)',
+       'c_stude64': 'THE LAST SOUTH BEND-BUILT STUDEBAKER, 1964 LARK DAYTONA · PHOTO: ARTISTMAC (CC BY-SA 2.0)',
        'c_pull94b': 'TROOPS GUARD A TRAIN DURING THE PULLMAN STRIKE · 1894 · LIBRARY OF CONGRESS (PUBLIC DOMAIN)',
        'c_home92': 'THE PINKERTON BARGES BURNING, HOMESTEAD · JULY 1892 · B. L. H. DABBS (PUBLIC DOMAIN)',
        'c_pat13': 'STRIKE LEADERS IN PATERSON, NEW JERSEY · 1913 (PUBLIC DOMAIN)', 'c_lud14': 'THE LUDLOW TENT COLONY BEFORE THE FIRE · 1914 (PUBLIC DOMAIN)',
@@ -32,8 +33,8 @@ def W_(lid, w):
     raise SystemExit(f'{w} not in {lid}')
 sc = []
 def add_s(d, t0): d = dict(d); d['t0'] = round(t0, 3); sc.append(d)
-add_s(dict(type='syear', y=1937, at=.8, size=240), 0.0)
-t = 4.4; add_s(dict(type='avenue', lightAt=dict(T=4.6), label='HERSHEY, PENNSYLVANIA · 1937', tag='DRAWING · CHOCOLATE AVENUE, HERSHEY'), t)
+add_s(dict(type='syear', img='c_arena37', y=1937, at=.8, size=240, grade='b', dim=.35, place='HERSHEY, PENNSYLVANIA', tag=TAG['c_arena37']), 0.0)   # opens on a real photo (user)
+t = 4.4; add_s(dict(type='syear', img='c_hspc', y='', grade='b', dim=.15, fx=.5, tag=TAG['c_hspc']), t)
 e = say('v01', 6.2); add_s(dict(type='crowd', gatherAt=dict(T=W_('v01', 'until') - 1.6), stormAt=dict(T=W_('v01', 'clubs') + .1)), W_('v01', 'until') - .15)
 t = e + 2.4
 add_s(dict(type='syear', img='c_stude64', y=1963, place='SOUTH BEND, INDIANA · STUDEBAKER', grade='m', fx=.55, dim=.3, flash=1, size=170, tag=TAG['c_stude64']), t)
@@ -95,9 +96,9 @@ fx = np.zeros((N, 2), np.float32)
 def murmur(d):
     n = int(d * SR); tt = np.arange(n) / SR; y = bp(noise(d), 250, 1800)[:n] * (.7 + .3 * np.sin(tt * .9) * np.sin(tt * .37 + 1))
     return (y * np.clip(tt / 1.5, 0, 1) * np.clip((d - tt) / 2.0, 0, 1)).astype(np.float32)
-y = murmur(10.5); y = y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .02; add(fx, y, .5, 1.0, -.2); add(fx, np.roll(y, 5000), .5, 1.0, .2)
+# (no crowd noise at the start: user, 2026-12-15)
 for s_ in sc:
-    if s_['type'] == 'syear': add(fx, (thump(.5, 60) * .9).astype(np.float32), s_['t0'] + s_.get('at', .15), .12, 0)
+    if s_['type'] == 'syear' and s_.get('y'): add(fx, (thump(.5, 60) * .9).astype(np.float32), s_['t0'] + s_.get('at', .15), .12, 0)
 T_, tsr = sf.read(os.path.join(R0, '../title-s2/audio/s2_title.wav')); T_ = soxr.resample(T_, tsr, SR) if tsr != SR else T_
 voc = np.zeros((N, 2), np.float32); vm = np.zeros(N, bool)
 for v in voice:

@@ -6,14 +6,14 @@ THE SCORE (original, written in code; D major / B minor, 66 BPM): ONE score on O
   soundtrack, never two at once, no switching). Every bar's chord comes from one global timeline; each chapter has its own colour,
   and when a chapter changes the old colour fades out over two bars while the new one fades in on the same chords.
   The Hershey motif is a music box. Cold open: it plays sweetly, then slowly goes out of tune (the pins bend flat) as the clubs come
-  down Chocolate Avenue. Act 1 (the man): warm piano and strings, the music box on each chapter's downbeat, glockenspiel at the fair,
+  down Chocolate Avenue. Act 1 (the man): warm piano and strings, the music box on chapter downbeats (alone: the rest of the score drops out under it),
   harp in the perfect town. Act 2 (the fight): B minor, the music box sour (detuned), a low cello pulse; on 7 April the score thins
   to a low drone. Act 3 (what's left): the motif comes back whole but slower, on piano, then the music box again; the close turns to
   the Season 2 chord (D minor, low strings) under the season line.
-  Only the Season 2 title card interrupts: a 0.6-s fade into it, the card's own sound (stamp, whistle, one bar of low strings), and
+  Only the Season 2 title card interrupts: a 0.6-s fade into it, the Mill Town whistle only, and
   the score picks up on the first chapter card. No narration over the card.
 Foley (the series' fixed set): a low thump as each chocolate tablet lands, soft shutter on photos, paper for quote and headline
-  cards, low thumps for red stamps, quiet room tone; a soft crowd murmur under the 6–7 April rally; the factory's machines winding
+  cards, low thumps for red stamps, quiet room tone; the factory's machines winding
   down once when the sit-down starts. Nothing before the first word."""
 import json, os, sys
 import numpy as np, soundfile as sf, soxr
@@ -92,7 +92,6 @@ for k, (name, b0, b1) in enumerate(spans):
         elif name in ('y1893', 'y1909'):   # brighter: harp (and glockenspiel at the fair)
             for j, p in enumerate([low(bb)[:-1] + '3'] + cc): E(t + j * BEAT * .5, 'harp', p, BEAT * 2.5, .25, .2, .075, f)
             E(t, 'violas', cc[1], BAR + .3, .2, -.2, .05, f, attack=1.0); E(t, 'cellos', low(bb), BAR + .3, .2, -.25, .055, f, attack=1.0)
-            if name == 'y1893' and i % 2 == 0: [E(t + j * BEAT / 2, 'glockenspiel', oc(p, 2), 1.0, .2, .2, .03, f) for j, p in enumerate(cc)]
         elif name in ('y1930', 'y2002'):   # minor, a slow piano and cellos
             E(t, 'cellos', low(bb), BAR + .3, .25, -.2, .08, f, attack=.9)
             if i % 2 == 0: E(t + 2 * BEAT, 'piano', cc[1], BEAT * 2, .18, .15, .06, f)
@@ -131,12 +130,22 @@ ev = [e for e in ev if e['t'] < DUR - 1 and e['gain'] > 0]
 mus = S.render(ev, dur=DUR, master=False)[:N]
 if len(mus) < N: mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
 # the music box notes (modal synth), each bent flat by its 'sour' amount over its length
-box = np.zeros((N, 2), np.float32)
+box = np.zeros((N, 2), np.float32); bspan = []
 for t0, p, d, v, g, sour in mb:
     if t0 >= DUR - 1: continue
     y = P.pluck('music_box', p, None, v, bend=[(0, 0), (d, sour)] if sour else None) if sour else P.pluck('music_box', p, None, v)
-    add(box, (y * .55 * g).astype(np.float32), t0, 1.0, .12)
-mus = mus + box
+    add(box, (y * .55 * g).astype(np.float32), t0, 1.0, .12); bspan.append((t0, t0 + min(len(y) / SR, 2.5)))
+# user rule (2026-12-15): the music box never plays over other music. While it plays, the rest of the score drops out completely
+# (0.6-s ramps), then comes back; phrases closer than 2 s count as one.
+bspan.sort(); merged = []
+for a, b in bspan:
+    if merged and a - merged[-1][1] < 2.0: merged[-1][1] = max(merged[-1][1], b)
+    else: merged.append([a, b])
+gate = np.ones(N, np.float32)
+for a, b in merged: gate[max(0, int((a - .7) * SR)):min(N, int((b + .2) * SR))] = 0
+gate = uniform_filter1d(gate, int(.6 * SR)); gate[gate < .02] = 0
+mus = mus * gate[:, None] + box
+print('music box phrases (score silent under them):', [(round(a, 1), round(b, 1)) for a, b in merged])
 mus = S.room(mus, size=.65, mix=.24)
 _e = np.sqrt(uniform_filter1d((mus ** 2).mean(1), int(2.0 * SR)) + 1e-12); _on = _e > np.percentile(_e, 20) * 1.5
 _g = np.where(_on, np.clip(np.median(_e[_on]) / _e, 10 ** (-4 / 20), 10 ** (4 / 20)), 1.0); mus *= uniform_filter1d(_g, int(1.5 * SR))[:, None]
@@ -162,8 +171,7 @@ for c in CU['cues']:
     elif c['k'] == 'paper': add(fx, paper(.7), c['t'] + .15, .16, .2)
     elif c['k'] == 'stamp': add(fx, thump(.25, 140), c['t'], .05, .2)
     elif c['k'] == 'machstop': y = winddown(); add(fx, y, c['t'] - .2, .05, -.1); add(fx, y, c['t'] - .19, .05, .1)
-for a, b in [(LT['k07'] - .3, LT['k08'] + VO['k08']['d'] + 4.0)]:
-    y = murmur(b - a); y = y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .012; add(fx, y, a, 1.0, -.2); add(fx, np.roll(y, 4000), a, 1.0, .2)
+# (the crowd murmur under 6–7 April was removed at the user's request: it sounded like rain / white noise)
 room = np.repeat(lp(brown(DUR), 400)[:N, None] * .007, 2, axis=1).astype(np.float32)
 r0 = int((VO['h01']['t'] + .5) * SR); room[:r0] = 0; room[r0:r0 + 2 * SR] *= np.linspace(0, 1, 2 * SR)[:, None]
 ti0, ti1 = int(title['t0'] * SR), int(title['t1'] * SR); room[ti0:ti1] = 0
