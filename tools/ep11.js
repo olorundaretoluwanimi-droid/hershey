@@ -358,3 +358,16 @@ function sSeasonEnd(t, s) {
       const parts = c.split(' · '); parts.forEach((pt, j) => { txt(pt, 60, y, { s: 17, f: 'Mono', w: 600, ls: 1, c: j === 0 && /^(PHOTOGRAPHS|HISTORY)$/.test(pt) ? C.red : C.dim, a: ka, id: 'cr' + i + '_' + j }); y += 27; }); y += 14; }); }
   const f = seg(t, FILM.dur - 1.0, FILM.dur); if (f > 0) shade(0, 0, W, H, f);
 }
+
+
+// ── the Season 2 logo (handoff 31 Dec 2026): 2–3 s over chapter 1's first picture, lower left on a dark plate, silent ──
+let S2LOGO = null; const LOGOP = load('title/brand/MillTown_logo_stacked_for_dark.png').then(i => { S2LOGO = i; });
+function logoOverlay(t) {
+  const L_ = FILM.logo; if (!L_ || !S2LOGO || t < L_.t0 || t > L_.t1) return;
+  const k = seg(t, L_.t0, L_.t0 + .4) * (1 - seg(t, L_.t1 - .4, L_.t1)), h = 150, w = h * S2LOGO.width / S2LOGO.height, X = 70, Y = 720;
+  x.save(); x.globalAlpha = k * .82; rr(X - 28, Y - 26, Math.max(w, 300) + 56, h + 98, 10); x.fillStyle = '#100d0a'; x.fill(); x.restore();
+  x.save(); x.globalAlpha = k; x.drawImage(S2LOGO, X + (Math.max(w, 300) - w) / 2, Y, w, h); x.restore();
+  txt('SEASON 2 · EPISODE ' + (L_.ep || 1), X + Math.max(w, 300) / 2, Y + h + 46, { s: 20, f: 'Mono', w: 600, ls: 4, c: C.cream, al: 'center', a: k, id: 's2logo' });
+}
+const _counter0 = counter;
+counter = function (s, t) { _counter0(s, t); logoOverlay(t); };

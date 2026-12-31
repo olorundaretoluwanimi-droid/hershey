@@ -1,6 +1,6 @@
 // ── Season 2 trailer additions: the Season 2 title card drawn in place (same design as klaude/title-s2, "SEASON 2", year 1877),
 // a plain year stamp on black, and the closing date card. ──
-let LOGO2 = null; const LOGOP = load('brand/MillTown_logo_stacked_for_dark.png').then(i => { LOGO2 = i; });
+let LOGO2 = null; const LOGOP2 = load('brand/MillTown_logo_stacked_for_dark.png').then(i => { LOGO2 = i; });
 const S2C = {};
 function s2stamp(year) { if (S2C[year]) return S2C[year]; const fs = 230, c = mk(10, 10); let g = c.getContext('2d'); g.font = `600 ${fs}px Mono`; const w = g.measureText(year).width;
   c.width = Math.ceil(w + 140); c.height = Math.ceil(fs * 1.45); g = c.getContext('2d'); g.font = `600 ${fs}px Mono`; g.fillStyle = '#D63C34'; g.textBaseline = 'middle'; g.textAlign = 'center';
@@ -10,10 +10,10 @@ function s2stamp(year) { if (S2C[year]) return S2C[year]; const fs = 230, c = mk
 function sS2T(t, s) {   // the Season 2 title card, 10 s
   const l = t - s.t0, INK = '#161514', PAPER = '#F2EDE3', RED = '#D63C34', ease = k => k * k * (3 - 2 * k);
   x.fillStyle = INK; x.fillRect(0, 0, W, H);
-  const out = 1 - ease(seg(l, 8.8, 10)), z = 1 + .035 * seg(l, 0, 10);
+  const out = 1 - ease(seg(l, 3.5, 4.0)), z = 1 + .02 * seg(l, 0, 4);   // 4-s version (user, 31 Dec 2026)
   x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
-  if (LOGO2) { const LH = 400, lw = LH * LOGO2.width / LOGO2.height, kl = ease(seg(l, .6, 1.4)) * out; if (kl > 0) { x.globalAlpha = kl; x.drawImage(LOGO2, (W - lw) / 2, 150 + (1 - kl) * 14, lw, LH); } }
-  const k1 = ease(seg(l, 2.6, 3.2)) * out, k2 = ease(seg(l, 3.7, 4.4)) * out, kr = ease(seg(l, 3.0, 3.8)) * out;
+  if (LOGO2) { const LH = 400, lw = LH * LOGO2.width / LOGO2.height, kl = ease(seg(l, .1, .6)) * out; if (kl > 0) { x.globalAlpha = kl; x.drawImage(LOGO2, (W - lw) / 2, 150 + (1 - kl) * 14, lw, LH); } }
+  const k1 = ease(seg(l, .8, 1.2)) * out, k2 = ease(seg(l, 1.4, 1.9)) * out, kr = ease(seg(l, 1.0, 1.5)) * out;
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   if (k1 > 0) { x.globalAlpha = k1; x.fillStyle = PAPER; x.font = '600 40px Mono'; x.letterSpacing = '12px'; x.fillText('SEASON 2', W / 2 + 6, 668); x.letterSpacing = '0px'; }
   if (kr > 0) { x.globalAlpha = kr; x.fillStyle = RED; const rw = 220 * kr; x.fillRect(W / 2 - rw / 2, 708, rw, 5); }

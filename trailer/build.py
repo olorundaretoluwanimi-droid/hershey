@@ -47,7 +47,7 @@ for k, (img, y) in enumerate([('c_home92', 1892), ('c_pat13', 1913), ('c_lud14',
 t = t + 4 * 1.15
 add_s(dict(type='syear', img='c_rail1877', y=1877, grade='a', dim=.4, flash=1, at=.12, size=230, sub='THE GREAT RAILROAD STRIKE', tag=TAG['c_rail1877']), t)
 t = max(t + 1.0, e + .2); e = say('v05', t); t = e + 1.2
-add_s(dict(type='s2t', year=1877), t); title_t = t; t += 10.0
+add_s(dict(type='s2t', year=1877), t); title_t = t; t += 4.0   # the logo card, cut to 4 s (user, 31 Dec 2026)
 add_s(dict(type='date'), t); e = say('v06', t + .9); DUR = round(e + 3.0, 3)
 for a, b in zip(sc, sc[1:] + [None]): a['t1'] = b['t0'] if b else DUR
 for s, n in zip(subs, subs[1:]): s['t1'] = min(s['t1'], n['t0'] - .02)
@@ -58,9 +58,9 @@ page = open(f'{R0}/index.html', encoding='utf-8').read()
 page = page.replace("<title>Milton Hershey Built His Workers a Perfect Town. Then They Went on Strike</title>", "<title>Mill Town Season 2: The Towns That Fought Back (trailer)</title>")
 page = page.replace("</style>", "@font-face{font-family:LoraI;src:url(fonts/Lora-Italic.ttf) format('truetype');font-style:italic;font-weight:400}\n</style>", 1)
 a = "\nconst SCN = {"; assert a in page; page = page.replace(a, "\n" + open(f'{D}/_trailer.js', encoding='utf-8').read() + a, 1)
-page = page.replace("yearcard: sYear };", "yearcard: sYear, syear: sStampYear, s2t: sS2T, date: sDate };")
-page = page.replace("await Promise.all(L);", "await Promise.all(L); await LOGOP; await document.fonts.load('italic 400 64px LoraI');")
-assert 'syear: sStampYear' in page and 'await LOGOP' in page
+page = page.replace("yearcard: sYear, send: sSeasonEnd };", "yearcard: sYear, send: sSeasonEnd, syear: sStampYear, s2t: sS2T, date: sDate };")
+page = page.replace("await Promise.all(L); await LOGOP;", "await Promise.all(L); await LOGOP; await LOGOP2; await document.fonts.load('italic 400 64px LoraI');")
+assert 'syear: sStampYear' in page and 'await LOGOP2' in page
 open(f'{D}/index.html', 'w', encoding='utf-8', newline='\n').write(page)
 os.makedirs(f'{D}/assets', exist_ok=True); os.makedirs(f'{D}/fonts', exist_ok=True); os.makedirs(f'{D}/brand', exist_ok=True); os.makedirs(f'{D}/tools', exist_ok=True)
 from PIL import Image
@@ -91,7 +91,7 @@ while tb < title_t - .6:
 de = [s_ for s_ in sc if s_['type'] == 'date'][0]['t0']
 for p in ('D2', 'A2', 'F3', 'D4'): E(de + .3, 'cellos' if p[-1] in '23' else 'violas', p, DUR - de, .3, 0, .08, attack=1.2)
 mus = S.render(ev, dur=DUR, master=False)[:N]; mus = np.pad(mus, ((0, max(0, N - len(mus))), (0, 0)))[:N]; mus = S.room(mus, size=.7, mix=.26)[:N]
-i0 = int((title_t - .5) * SR); ff = int(.5 * SR); mus[i0:i0 + ff] *= np.linspace(1, 0, ff)[:, None]; mus[i0 + ff:int((title_t + 10) * SR)] = 0
+i0 = int((title_t - .5) * SR); ff = int(.5 * SR); mus[i0:i0 + ff] *= np.linspace(1, 0, ff)[:, None]; mus[i0 + ff:int((title_t + 4.0) * SR)] = 0
 fx = np.zeros((N, 2), np.float32)
 def murmur(d):
     n = int(d * SR); tt = np.arange(n) / SR; y = bp(noise(d), 250, 1800)[:n] * (.7 + .3 * np.sin(tt * .9) * np.sin(tt * .37 + 1))
@@ -100,6 +100,7 @@ def murmur(d):
 for s_ in sc:
     if s_['type'] == 'syear' and s_.get('y'): add(fx, (thump(.5, 60) * .9).astype(np.float32), s_['t0'] + s_.get('at', .15), .12, 0)
 T_, tsr = sf.read(os.path.join(R0, '../title-s2/audio/s2_title.wav')); T_ = soxr.resample(T_, tsr, SR) if tsr != SR else T_
+T_ = np.roll(T_, -int(.5 * SR), axis=0)[:int(4.0 * SR)].copy(); _f = int(.6 * SR); T_[-_f:] *= np.linspace(1, 0, _f)[:, None]   # whistle from 0.1 s, 4 s, faded
 voc = np.zeros((N, 2), np.float32); vm = np.zeros(N, bool)
 for v in voice:
     y, sr = sf.read(f'{D}/vo/{v["id"]}.wav'); y = y if y.ndim == 1 else y.mean(1); y = soxr.resample(y, sr, SR)

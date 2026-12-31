@@ -910,6 +910,19 @@ function sSeasonEnd(t, s) {
 }
 
 
+// ── the Season 2 logo (handoff 31 Dec 2026): 2–3 s over chapter 1's first picture, lower left on a dark plate, silent ──
+let S2LOGO = null; const LOGOP = load('title/brand/MillTown_logo_stacked_for_dark.png').then(i => { S2LOGO = i; });
+function logoOverlay(t) {
+  const L_ = FILM.logo; if (!L_ || !S2LOGO || t < L_.t0 || t > L_.t1) return;
+  const k = seg(t, L_.t0, L_.t0 + .4) * (1 - seg(t, L_.t1 - .4, L_.t1)), h = 150, w = h * S2LOGO.width / S2LOGO.height, X = 70, Y = 720;
+  x.save(); x.globalAlpha = k * .82; rr(X - 28, Y - 26, Math.max(w, 300) + 56, h + 98, 10); x.fillStyle = '#100d0a'; x.fill(); x.restore();
+  x.save(); x.globalAlpha = k; x.drawImage(S2LOGO, X + (Math.max(w, 300) - w) / 2, Y, w, h); x.restore();
+  txt('SEASON 2 · EPISODE ' + (L_.ep || 1), X + Math.max(w, 300) / 2, Y + h + 46, { s: 20, f: 'Mono', w: 600, ls: 4, c: C.cream, al: 'center', a: k, id: 's2logo' });
+}
+const _counter0 = counter;
+counter = function (s, t) { _counter0(s, t); logoOverlay(t); };
+
+
 const SCN = { hero: sHero, pair: sPair, thennow: sThenNow, card: sCard, wall: sWall, page: sPage, title: sTitle, end: sEnd, type: sType,
   tablet: sTablet, avenue: sAvenue, journey: sJourney, milk: sMilk, shares: sShares, roof: sRoof, hanky: sHanky, crowd: sCrowd, head: sHead,
   build: sBuild, vote: sVote, bid: sBid, next: sNextS2, yearcard: sYear, send: sSeasonEnd };
@@ -924,7 +937,7 @@ function render(t) {
   else drawScene(s, t);
   counter(s, t);
   // dim into each number card
-  const nx = FILM.scenes[i + 1]; if (nx && nx.type === 'tablet' && t > s.t1 - .8) { const k = eio(seg(t, s.t1 - .8, s.t1)); x.save(); x.globalAlpha = k * .95; x.fillStyle = C.bg; x.fillRect(0, 0, W, H); x.restore(); }
+  const nx = FILM.scenes[i + 1]; if (nx && nx.type === 'tablet' && !nx.nofade && t > s.t1 - .25) { const k = eio(seg(t, s.t1 - .25, s.t1)); x.save(); x.globalAlpha = k * .95; x.fillStyle = C.bg; x.fillRect(0, 0, W, H); x.restore(); }
   subs(t);
 }
 window.render = render;
@@ -940,7 +953,7 @@ window.TEXTS = t => { REC = []; render(t); const r = REC; REC = null; return r; 
     if (SIZES[n]) L.push(load(`assets/${n}.jpg`).then(im => { if (im) { im._n = n; IM[n] = im; } }));
     if (CLIPN[n]) { CLIP[n] = []; for (let i = 1; i <= CLIPN[n]; i++) L.push(load(`assets/film/${n}/${String(i).padStart(3, '0')}.jpg`).then(im => { CLIP[n][i - 1] = im; })); }
   }
-  await Promise.all(L);
+  await Promise.all(L); await LOGOP;
   window.DUR = FILM.dur; window.READY = true; render(0);
 })();
 </script></body></html>
