@@ -13,20 +13,19 @@ Season 2, Episode 1 of Mill Town: The Towns That Fought Back.
 
 Chapters:
 0:00 Chocolate Avenue, 1937
-1:18 Mill Town, Season 2
-1:29 1876 · Three failures
-3:34 1893 · The machines in Chicago
-5:07 1903 · A cornfield in Derry Church
-6:54 1909 · The perfect town
-9:39 1918 · He gave it all away
-10:41 1930 · No breadlines
-13:00 1937 · The red handkerchief
-15:45 1937 · The milk
-18:50 1939 · The vote
-20:23 2002 · Not for sale
-23:34 2012 · The old factory goes quiet
-24:29 Today · The trust
-25:49 Next time
+1:10 1876 · Three failures
+3:03 1893 · The machines in Chicago
+4:17 1903 · A cornfield in Derry Church
+5:48 1909 · The perfect town
+8:12 1918 · He gave it all away
+9:05 1930 · No breadlines
+11:04 1937 · The red handkerchief
+13:41 1937 · The milk
+16:37 1939 · The vote
+18:04 2002 · Not for sale
+21:04 2012 · The old factory goes quiet
+21:57 Today · The trust
+23:10 Next time
 
 Next Sunday: South Bend, Indiana, and Studebaker. Wednesday: the chocolate bar the Army asked Hershey to make taste bad on purpose.
 
@@ -91,6 +90,6 @@ hershey, milton hershey, hershey pennsylvania, hershey strike 1937, hershey hist
 Season 2 starts here: The Towns That Fought Back. Did you grow up near Hershey, or work in a chocolate or food factory? Tell us below. We're collecting your family's factory stories for a special episode on 24 February.
 
 ## Cards and end screen
-- Card at the 1937 chapter (13:00): Flint (Episode 3), "The sit-down they copied"
-- Card at the 1893 chapter (3:34): Bethlehem (Episode 10)
-- End screen: the last 20 s (from 26:35): the Season 2 playlist until 7 Feb, then Studebaker; Subscribe
+- Card at the 1937 chapter (11:04): Flint (Episode 3), "The sit-down they copied"
+- Card at the 1893 chapter (3:03): Bethlehem (Episode 10)
+- End screen: the last 19 s (from 23:56), over the Season 2 map with the credits cleared: the Season 2 playlist until 7 Feb, then Studebaker; Subscribe

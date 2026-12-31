@@ -5,7 +5,7 @@ D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(D)
 F = json.load(open('film.json', encoding='utf-8'))
 mm = lambda t: f'{int(t // 60)}:{int(t % 60):02d}'
 ch = [('0:00', 'Chocolate Avenue, 1937')]
-ti = next(s for s in F['scenes'] if s['type'] == 'title'); ch.append((mm(ti['t0']), 'Mill Town, Season 2'))
+# (no title-card chapter since the 31 Dec 2026 gap rules)
 for s in F['scenes']:
     if s['type'] == 'tablet': ch.append((mm(s['t0']), f"{s['year'] if s['year'] != 'TODAY' else 'Today'} · {s['title']}"))
 cl = next(s for s in F['scenes'] if s.get('line') == 's01'); ch.append((mm(cl['t0']), 'Next time'))
@@ -29,5 +29,5 @@ out = ['# YouTube: Mill Town S2 E1, Hershey', '',
  '## Pinned comment', 'Season 2 starts here: The Towns That Fought Back. Did you grow up near Hershey, or work in a chocolate or food factory? Tell us below. We\'re collecting your family\'s factory stories for a special episode on 24 February.', '',
  '## Cards and end screen', '- Card at the 1937 chapter (' + next(a for a, b in ch if 'handkerchief' in b) + '): Flint (Episode 3), "The sit-down they copied"',
  '- Card at the 1893 chapter (' + next(a for a, b in ch if 'Chicago' in b) + '): Bethlehem (Episode 10)',
- f"- End screen: the last 20 s (from {mm(F['dur'] - 20)}): the Season 2 playlist until 7 Feb, then Studebaker; Subscribe"]
+ f"- End screen: the last 19 s (from {mm(F['dur'] - 19.2)}), over the Season 2 map with the credits cleared: the Season 2 playlist until 7 Feb, then Studebaker; Subscribe"]
 open('YOUTUBE.md', 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n'); print('\n'.join(f'{a} {b}' for a, b in ch))
