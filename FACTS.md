@@ -30,6 +30,7 @@ The voice gets the respelling, and the captions keep the real spelling. ⚠ = no
 | h04–h05, k08–k14 | 7 April 1937: farmers and loyal workers with bats, clubs and hammers stormed the factory and drove the strikers out; loyalists outnumbered strikers about 4 to 1; dozens injured; nobody killed | Wikipedia, Pennsylvania chocolate workers' strike, 1937 (D'Antonio p.218; NYT 8 April 1937); History.com |
 | h06–h07, n01–n15 | 2002: the trust tried to sell the company; the town and union rallied; 10–7 vote to stop | see the 2002 rows |
 | a01, b01, c01, d01, e01, f01, g01, k01, m01, n01, p01, r01 | — (chapter labels) | — |
+| t00 | "This is Mill Town." (channel line on the Season 2 title card) | — |
 | a02 | Born 13 Sept 1857, Derry Township | Wikipedia, Milton S. Hershey; Hershey Community Archives |
 | a03 | Mennonite family; father Henry restless with many schemes; mother Fanny strict | Wikipedia, Milton S. Hershey; Joel Glenn Brenner, *The Emperors of Chocolate* |
 | a04 | Left school about 14; printer's apprenticeship failed; four years with a Lancaster confectioner | Wikipedia, Milton S. Hershey (apprenticed 1871, then to Joseph Royer for four years) |

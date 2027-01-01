@@ -28,6 +28,9 @@ L('hook', 'h06', "Sixty-five years later the town filled the streets again, this
 L('hook', 'h07', "The town is Hershey, Pennsylvania, and the man who built it was Milton Hershey. Twice, the people of his town fought for his company.",
   "The town is Hershey, Pennsylvania,", "and the man who built it was Milton Hershey.", "Twice, the people of his town fought for his company.")
 
+# ── the channel title card (user, 1 Jan 2027: cold open → "This is Mill Town." on the title card → chapter 1) ──
+L('title', 't00', "This is Mill Town.", "This is Mill Town.")
+
 # ── 1876 · Three failures ──
 L('y1876', 'a01', "Philadelphia, eighteen seventy-six.", "Philadelphia, 1876")
 L('y1876', 'a02', "Milton Hershey was born in eighteen fifty-seven, on a farm in Derry Township, a few miles from where his town stands now.",
@@ -280,12 +283,12 @@ def say(s):
 os.makedirs(os.path.join(D, 'audio'), exist_ok=True)
 json.dump([dict(id=i, chapter=ch, voice=V, text=say(sp), shown=sp, subs=su) for ch, i, sp, su in C],
           open(os.path.join(D, 'audio', 'lines.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-names = {'hook': 'Cold open · Chocolate Avenue', 'y1876': '1876 · Three failures', 'y1893': '1893 · The machines in Chicago',
+names = {'hook': 'Cold open · Chocolate Avenue', 'title': 'Title card', 'y1876': '1876 · Three failures', 'y1893': '1893 · The machines in Chicago',
          'y1903': '1903 · A cornfield in Derry Church', 'y1909': '1909 · The perfect town', 'y1918': '1918 · He gave it all away',
          'y1930': '1930 · No breadlines', 'y1937a': '1937 · The red handkerchief', 'y1937b': '1937 · The milk', 'y1939': '1939 · The vote',
          'y2002': '2002 · Not for sale', 'y2012': '2012 · The old factory goes quiet', 'today': 'Today · The trust', 'close': 'Next time'}
 out, last = ['# Milton Hershey Built His Workers a Perfect Town. Then They Went on Strike — script (v2)', '',
-             'Mill Town, Season 2, Episode 1. Each chapter opens on its year pressed into a chocolate tablet over the place; the Season 2 logo appears for a few seconds over chapter 1.', ''], None
+             'Mill Town, Season 2, Episode 1. Each chapter opens on its year pressed into a chocolate tablet over the place; the Mill Town Season 2 title card ("This is Mill Town.") sits between the cold open and chapter 1.', ''], None
 for ch, i, sp, su in C:
     if ch != last: out += ['', f'## {names[ch]}', '']; last = ch
     out.append(f'**{i}** ' + ' '.join(su))

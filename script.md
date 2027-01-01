@@ -1,6 +1,6 @@
 # Milton Hershey Built His Workers a Perfect Town. Then They Went on Strike — script (v2)
 
-Mill Town, Season 2, Episode 1. Each chapter opens on its year pressed into a chocolate tablet over the place; the Season 2 logo appears for a few seconds over chapter 1.
+Mill Town, Season 2, Episode 1. Each chapter opens on its year pressed into a chocolate tablet over the place; the Mill Town Season 2 title card ("This is Mill Town.") sits between the cold open and chapter 1.
 
 
 ## Cold open · Chocolate Avenue
@@ -12,6 +12,10 @@ Mill Town, Season 2, Episode 1. Each chapter opens on its year pressed into a ch
 **h05** The men with the clubs were dairy farmers from the countryside around the town, along with workers from the same factory.
 **h06** 65 years later the town filled the streets again, this time to stop the company from being sold.
 **h07** The town is Hershey, Pennsylvania, and the man who built it was Milton Hershey. Twice, the people of his town fought for his company.
+
+## Title card
+
+**t00** This is Mill Town.
 
 ## 1876 · Three failures
 

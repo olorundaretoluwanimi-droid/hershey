@@ -10,7 +10,8 @@ THE SCORE (original, written in code; D major / B minor, 66 BPM): ONE score on O
   harp in the perfect town. Act 2 (the fight): B minor, the music box sour (detuned), a low cello pulse; on 7 April the score thins
   to a low drone. Act 3 (what's left): the motif comes back whole but slower, on piano, then the music box again; the close turns to
   the Season 2 chord (D minor, low strings) under the season line.
-  No title card (handoff 31 Dec 2026): the cold-open score crossfades into chapter 1 on the same chords; the Season 2 logo overlay is silent (user). Previously:
+  The title card (user, 1 Jan 2027): the cold-open score fades out over 0.6 s into the 4-s Season 2 title card ("This is Mill Town." and the
+  Mill Town whistle under it, nothing else), and picks up again on chapter 1's card, with no lead-in. Earlier:
   the score picks up on the first chapter card. No narration over the card.
 Foley (the series' fixed set): a low thump as each chocolate tablet lands, soft shutter on photos, paper for quote and headline
   cards, low thumps for red stamps, quiet room tone; the factory's machines winding
@@ -35,7 +36,7 @@ PROG = {'maj': ['D', 'Bm', 'G', 'A'], 'maj2': ['D', 'G', 'Bm', 'A'], 'min': ['Bm
         'turn': ['Bm', 'G', 'D', 'A'], 's2': ['Dm', 'Bb', 'Dm', 'A']}
 MOTIF = [(0, 'A4', 1), (1, 'D5', 1), (2, 'F#5', 1), (3, 'E5', 1), (4, 'D5', 2), (6, 'B4', 1), (7, 'A4', 1),
          (8, 'G4', 1), (9, 'B4', 1), (10, 'A4', 2), (12, 'F#4', 1), (13, 'E4', 1), (14, 'D4', 2)]   # 4 bars, over D Bm G A
-title = next(s for s in SC if s['type'] == 'tablet')   # no title card any more: the hook's score runs into the first chapter card
+title = next(s for s in SC if s['type'] == 's2title')   # the channel title card: the score is out under it
 endcard = next(s for s in SC if s['type'] in ('end', 'send'))
 cards = [s for s in SC if s['type'] == 'tablet']
 CHAPS = [c['chapter'] for c in CU['scenes'] if c['type'] == 'tablet']
@@ -73,10 +74,17 @@ def musicbox(t0, sour=0.0, span=1.0, v=.55, g=1.0, minor=False, sour_grow=0.0, t
 for k, (name, b0, b1) in enumerate(spans):
     first, last = k == 0, k == len(spans) - 1
     lo, hi = (b0 if first else b0 - XF), (b1 if last else b1 + XF)
+    after_title = k > 0 and spans[k - 1][0] == 'hook'
+    if name == 'hook': hi = bar_at(title['t0'] - .4) + 1
+    if after_title: lo = b0   # after the title card the score starts on chapter 1's card, no lead-in
     for i in range(lo, hi):
         t = bt(i)
-        if t < VO['h01']['t'] - .1 or t > DUR - 2: continue
-        f = fader(i, b0, b1, first, last)
+        if after_title and t < title['t1'] + .05:   # chapter 1's first bar lands on the card itself
+            if bt(i + 1) <= title['t1'] + .5: continue
+            t = title['t1'] + .05
+        if t < VO['h01']['t'] - .1 or t > DUR - 2 or title['t0'] - .4 < t < title['t1']: continue
+        f = fader(i, b0, b1, first or after_title, last)
+        if name == 'hook' and t + BAR > title['t0']: f *= clamp01((title['t0'] - .3 - t) / BAR)
         c = chord(i); bb, cc = CH[c]
         if name == 'hook':
             minor_ = c in PROG['min']
@@ -171,10 +179,12 @@ for c in CU['cues']:
 # (the crowd murmur under 6–7 April was removed at the user's request: it sounded like rain / white noise)
 room = np.repeat(lp(brown(DUR), 400)[:N, None] * .007, 2, axis=1).astype(np.float32)
 r0 = int((VO['h01']['t'] + .5) * SR); room[:r0] = 0; room[r0:r0 + 2 * SR] *= np.linspace(0, 1, 2 * SR)[:, None]
+ti0, ti1 = int(title['t0'] * SR), int(title['t1'] * SR); room[ti0:ti1] = 0
 fx += room
 # the Season 2 title card's own sound (../title-s2/audio/s2_title.wav), levelled to about −16 LUFS
 T_, tsr = sf.read(os.path.join(D, '../title-s2/audio/s2_title.wav')); T_ = soxr.resample(T_, tsr, SR) if tsr != SR else T_
 T_ = (T_ if T_.ndim == 2 else np.repeat(T_[:, None], 2, 1)).astype(np.float32)
+T_ = np.roll(T_, -int(.5 * SR), axis=0)[:ti1 - ti0].copy(); _f = int(.6 * SR); T_[-_f:] *= np.linspace(1, 0, _f)[:, None]   # whistle from 0.1 s, as long as the card, faded
 # ── narration: every line levelled to the same loudness ──
 voc = np.zeros((N, 2), np.float32); spans_v = []
 for k, v in VO.items():
@@ -185,10 +195,14 @@ for k, v in VO.items():
 g = np.ones(N)
 for a, b in spans_v: g[int(a * SR):int(b * SR)] = np.minimum(g[int(a * SR):int(b * SR)], .36)
 g = uniform_filter1d(g, int(.5 * SR)); mus *= g[:, None]
+i0 = int((title['t0'] - .6) * SR); ff = int(.6 * SR)   # the score fades out into the title card and is silent under it
+mus[i0:i0 + ff] *= np.linspace(1, 0, ff)[:, None]; mus[i0 + ff:ti1] = 0
 out = mus * 22.0 + fx * .7 + voc   # +4 dB: the score alone, without the music box, at the series level under the voice
 vm = np.zeros(N, bool)
 for a, b in spans_v: vm[int(a * SR):int(b * SR)] = True
 def rms(a): return np.sqrt(np.mean(a ** 2)) + 1e-12
+def rms_(a): return np.sqrt(np.mean(a ** 2)) + 1e-12
+tl = T_[:max(0, min(len(T_), N - ti0))]; on_ = tl[np.abs(tl).mean(1) > 1e-3]; out[ti0:ti0 + len(tl)] += tl * (rms_(voc[vm]) * 10 ** (-7 / 20) / rms_(on_))   # whistle 7 dB under the voice
 first = int((VO['h01']['t'] - .06) * SR); out[:first] = 0
 tail = int(3.0 * SR); out[-tail:] *= np.linspace(1, 0, tail)[:, None]
 def tp_limit(x, ceil):

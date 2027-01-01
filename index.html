@@ -8,7 +8,7 @@
 @font-face{font-family:Mono;src:url(fonts/mono600.woff2) format('woff2');font-weight:600}
 @font-face{font-family:SerifI;src:url(fonts/serifi.woff2) format('woff2');font-style:italic;font-weight:400}
 html,body{margin:0;background:#15110D;overflow:hidden}canvas{display:block}
-</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+@font-face{font-family:LoraI;src:url(title/fonts/Lora-Italic.ttf) format('truetype');font-style:italic;font-weight:400} </style></head><body><canvas id="c" width="1920" height="1080"></canvas>
 <script>
 // "What Happened to Schenectady? The City GE Built" — the series dark warm look (ground #15110D, IBM Plex, Source Serif italic
 // quotes, red only for dates and numbers, 47 px captions, mono source tags) with this episode's motion graphics: a court case. render(t) is deterministic.
@@ -873,7 +873,7 @@ items = function (t, s, list) { _items0(t, s, (list || []).filter(it => it.k !==
   for (const it of list || []) { if (it.k === 'dim') { const a0 = AT(s, it.at); if (t >= a0) dimLine(it.x0, it.y0, it.x1, it.y1, seg(t, a0, a0 + .9), it.text, it); }
     if (it.k === 'tag') { const a0 = AT(s, it.at); if (t >= a0) srcTag(it.text, it.x, it.y, seg(t, a0, a0 + .5), it.id || 'tg2'); } } };
 function counter(s, t) {   // the chapter chip (top right): place and year
-  if (!s.chip || ['tablet', 'title', 'end', 'card', 'avenue', 'next', 'yearcard', 'journey', 'head', 'vote', 'hanky', 'build', 'milk', 'shares', 'roof', 'crowd', 'bid', 'send'].includes(s.type)) return;
+  if (!s.chip || ['tablet', 'title', 'end', 'card', 'avenue', 'next', 'yearcard', 'journey', 'head', 'vote', 'hanky', 'build', 'milk', 'shares', 'roof', 'crowd', 'bid', 'send', 's2title'].includes(s.type)) return;
   const w = Math.max(250, measure(s.chip[0], { s: 26, f: 'Mono', w: 600, ls: 2 }) + 120);
   x.save(); x.globalAlpha = .92; shade(W - w - 24, 24, w, 62, .82); x.fillStyle = C.red; x.fillRect(W - w - 24, 24, 4, 62);
   txt(s.chip[0], W - w - 4, 64, { s: 26, f: 'Mono', w: 600, ls: 2, c: C.cream, id: 'chip' }); txt(String(s.chip[1]), W - 40, 64, { s: 26, f: 'Mono', w: 600, c: C.red, al: 'right', id: 'chipy' }); x.restore();
@@ -923,9 +923,28 @@ const _counter0 = counter;
 counter = function (s, t) { _counter0(s, t); logoOverlay(t); };
 
 
+// ── the Mill Town Season 2 title card (user, 1 Jan 2027): straight after the cold open, 4 s, "This is Mill Town." 0.5 s in; ──
+// the logo, SEASON 2 · EPISODE n, a red rule and the episode's title; fades out over the last 0.4 s into chapter 1's card
+function sS2Title(t, s) {
+  const l = t - s.t0, len = s.t1 - s.t0, INK = '#161514', PAPER = '#F2EDE3', RED = '#D63C34', ease = k => k * k * (3 - 2 * k);
+  x.fillStyle = INK; x.fillRect(0, 0, W, H);
+  const out = 1 - ease(seg(l, len - .4, len)), z = 1 + .02 * seg(l, 0, len);
+  x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
+  if (S2LOGO) { const LH = 330, lw = LH * S2LOGO.width / S2LOGO.height, kl = ease(seg(l, 0, .45)) * out; if (kl > 0) { x.globalAlpha = kl; x.drawImage(S2LOGO, (W - lw) / 2, 130 + (1 - kl) * 14, lw, LH); } }
+  const k1 = ease(seg(l, .7, 1.1)) * out, kr = ease(seg(l, .9, 1.4)) * out, k2 = ease(seg(l, 1.2, 1.7)) * out;
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  if (k1 > 0) { x.globalAlpha = k1; x.fillStyle = PAPER; x.font = '600 34px Mono'; x.letterSpacing = '10px'; x.fillText('SEASON 2 · EPISODE ' + (s.ep || 1), W / 2 + 5, 585); x.letterSpacing = '0px'; }
+  if (kr > 0) { x.globalAlpha = kr; x.fillStyle = RED; const rw = 220 * kr; x.fillRect(W / 2 - rw / 2, 622, rw, 5); }
+  if (k2 > 0) { x.globalAlpha = k2; x.fillStyle = PAPER; x.font = 'italic 400 56px LoraI'; (s.name || []).forEach((ln, i) => x.fillText(ln, W / 2, 720 + i * 76 + (1 - k2) * 10)); }
+  x.restore(); x.globalAlpha = 1;
+  x.globalCompositeOperation = 'overlay'; x.globalAlpha = .07; x.fillStyle = GRAIN[Math.floor(t * 30) % 6]; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  if (out < 1) { x.globalAlpha = 1 - out; x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+}
+
+
 const SCN = { hero: sHero, pair: sPair, thennow: sThenNow, card: sCard, wall: sWall, page: sPage, title: sTitle, end: sEnd, type: sType,
   tablet: sTablet, avenue: sAvenue, journey: sJourney, milk: sMilk, shares: sShares, roof: sRoof, hanky: sHanky, crowd: sCrowd, head: sHead,
-  build: sBuild, vote: sVote, bid: sBid, next: sNextS2, yearcard: sYear, send: sSeasonEnd };
+  build: sBuild, vote: sVote, bid: sBid, next: sNextS2, yearcard: sYear, send: sSeasonEnd, s2title: sS2Title };
 
 // ── frame ───────────────────────────────────────────────────────────────────────────────────────────────
 function drawScene(s, t) { ERA = s.era || 'm'; ground(); (SCN[s.type] || ground)(t, s); }
@@ -953,7 +972,7 @@ window.TEXTS = t => { REC = []; render(t); const r = REC; REC = null; return r; 
     if (SIZES[n]) L.push(load(`assets/${n}.jpg`).then(im => { if (im) { im._n = n; IM[n] = im; } }));
     if (CLIPN[n]) { CLIP[n] = []; for (let i = 1; i <= CLIPN[n]; i++) L.push(load(`assets/film/${n}/${String(i).padStart(3, '0')}.jpg`).then(im => { CLIP[n][i - 1] = im; })); }
   }
-  await Promise.all(L); await LOGOP;
+  await Promise.all(L); await LOGOP; await document.fonts.load('italic 400 56px LoraI');
   window.DUR = FILM.dur; window.READY = true; render(0);
 })();
 </script></body></html>

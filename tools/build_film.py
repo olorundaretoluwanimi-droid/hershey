@@ -9,6 +9,7 @@ D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L = json.load(open(os.path.join(D, 'audio/lines.json'), encoding='utf-8'))
 DUR = json.load(open(os.environ.get('DURFILE') or os.path.join(D, 'audio/vo/dur.json')))
 GAP, QGAP, END = 0.55, 1.0, 28.0
+TITLE, TITLE_LEAD, HOOK_OUT = 4.0, 0.5, 0.6   # user, 1 Jan 2027: the channel title card (4 s, "This is Mill Town." 0.5 s in) between the cold open and chapter 1
 PRE_CARD, CARD_LEAD = 0.3, 0.7   # handoff 31 Dec 2026: cards narrated over, gaps ≤ 3 s (first 2:00) / ≤ 4 s
 CARD_FIRST, CARD_LATER = 2.0, 3.0   # the first card after the cold open lasts 2.0 s; later cards at least 3.0 s, narrated over
 QUIET = {'h03', 'h05', 'h07', 'a06', 'a11', 'b07', 'c08', 'd06', 'd11', 'e06', 'f05', 'f10', 'g09', 'g13', 'k06', 'k10', 'k14', 'k16', 'm06', 'm08',
@@ -274,8 +275,12 @@ t = 0.6; prev_ch = None; title_t = None; card_end = None; logo = None
 for l in L:
     lid, ch = l['id'], l['chapter']
     d = DUR[lid]
+    if ch == 'title':   # the title card: channel line, then chapter 1's card straight after it
+        t0 = round(t * 30) / 30; title_t = t0; add(dict(type='s2title', ep=1, name=['Milton Hershey Built His Workers a Perfect Town.', 'Then They Went on Strike']), t0)
+        cues.append(dict(k='title', t=t0)); vt = t0 + TITLE_LEAD; voice.append(dict(id=lid, t=round(vt, 3), d=d)); lineT[lid] = round(vt, 3)
+        subs.append(dict(t0=round(vt, 3), t1=round(vt + d, 3), text=l['subs'][0])); t = t0 + TITLE; prev_ch = ch; continue
     if ch != prev_ch and ch in CARDS:   # a new chapter: the tablet card carries its first line (the place and year)
-        t += PRE_CARD; y = CARDS[ch]
+        t += 0 if prev_ch == 'title' else PRE_CARD; y = CARDS[ch]
         first_card = ch == 'y1876'
         add(dict(type='tablet', line=lid, tag=T[y['img']], nofade=1 if first_card else 0, **y), t); cues.append(dict(k='card', t=round(t + .6, 3)))
         vt = t + CARD_LEAD; voice.append(dict(id=lid, t=round(vt, 3), d=d)); lineT[lid] = round(vt, 3)
@@ -292,12 +297,12 @@ for l in L:
         sc = copy.deepcopy(sh); sc['line'] = lid; sc['vd'] = d; sc['chip'] = CHIP.get(ch)
         t0_ = max(0.0, vt - .25)
         if card_end is not None:   # the first chapter card is cut at 2.0 s; the S2 logo shows over chapter 1's first picture
-            t0_ = round(card_end * 30) / 30; logo = dict(t0=round(t0_ + .5, 3), t1=round(t0_ + 3.3, 3), ep=1); card_end = None
+            t0_ = round(card_end * 30) / 30; card_end = None   # (no logo overlay any more: the title card carries the logo)
         add(sc, t0_)
     voice.append(dict(id=lid, t=round(vt, 3), d=d)); lineT[lid] = round(vt, 3)
     for a, b, s_ in cap_times(lid, l['subs'], d): subs.append(dict(t0=round(vt + a, 3), t1=round(vt + b, 3), text=s_))
     t = vt + d + (QGAP if lid in QUIET else GAP)
-    if lid == 'h07': t += .4
+    if lid == 'h07': t = vt + d + HOOK_OUT   # the score fades out and the title card comes in
 end = add(dict(type='send'), t + .8); DURT = round(t + .8 + END, 3)
 for a, b in zip(scenes, scenes[1:] + [None]): a['t1'] = b['t0'] if b else DURT
 scenes[0]['t0'] = 0.0
@@ -328,6 +333,6 @@ for s in scenes:
 json.dump(dict(dur=DURT, voice=voice, cues=sorted(cues, key=lambda c: c['t']), title=title_t, lineT=lineT,
                scenes=[dict(type=s['type'], t0=s['t0'], t1=s['t1'], line=s.get('line'), chapter=next((l['chapter'] for l in L if l['id'] == s.get('line')), None)) for s in scenes]),
           open(os.path.join(D, 'audio/cues.json'), 'w'), indent=0)
-print(f'{len(scenes)} scenes, {DURT:.1f} s = {DURT / 60:.2f} min, S2 logo overlay {logo}')
+print(f'{len(scenes)} scenes, {DURT:.1f} s = {DURT / 60:.2f} min, title card at {title_t}')
 for s in scenes:
     if s['type'] == 'tablet': print(f"{int(s['t0'] // 60)}:{int(s['t0'] % 60):02d} {s['year']} · {s['title']}")
